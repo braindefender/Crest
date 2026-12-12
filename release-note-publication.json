@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "channels": {
     "stable": "meet-pip-stays-open-after-peek",
-    "development": "pinned-tab-selection-morph",
+    "development": "quit-during-download-never-strands",
     "nightly": "dock-menu-icons-drawn-at-launch"
   }
 }
