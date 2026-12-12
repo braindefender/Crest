@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "channels": {
     "stable": "meet-pip-stays-open-after-peek",
-    "development": "pinned-tab-highlight-glide",
+    "development": "mac-space-manager-sign-in-notice",
     "nightly": "dock-menu-icons-drawn-at-launch"
   }
 }
