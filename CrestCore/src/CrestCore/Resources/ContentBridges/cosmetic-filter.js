@@ -21,9 +21,8 @@
   const procedural = [];
   const isTop = globalThis.top === globalThis;
   const observerOptions = { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "id", "src", "data"] };
-  const observerSettle = 1000;
   let stopped = false, first = true, blocking = false, surveying = false, hasHidden = false, rescanQueued = false, observerPaused = false;
-  let sendTimer = 0, proceduralTimer = 0, sweepTimer = 0, observerTimer = 0, sheet = null, observer = null, inserted = 0;
+  let sendTimer = 0, proceduralTimer = 0, sweepTimer = 0, sheet = null, observer = null, inserted = 0;
   let wakeSince = 0, lastMutation = 0;
   // The first ask goes again if no answer comes, a couple of times at
   // most, so one lost answer never leaves the document unfiltered.
@@ -295,44 +294,22 @@
     if (!turn) wake();
   }
 
-  function attachObserver() {
-    observerTimer = 0;
-    if (stopped || !surveying || observer) return;
-    observer = new MutationObserver(observed);
-    observer.observe(document, observerOptions);
-    if (document.documentElement) { roots.push(document.documentElement); wake(); }
-  }
-
-  function scheduleObserver() {
-    if (stopped || !surveying || observer || observerTimer) return;
-    if (sweptCount || sheet) {
-      attachObserver();
-      return;
-    }
-    observerTimer = setTimeout(() => whenIdle(attachObserver, observerSettle), observerSettle);
-  }
-
   // The survey starts once the first answer says the page blocks, from
   // the document as it stands; a page that blocks nothing never runs
   // it. It runs as long as the document does.
   function startSurvey() {
     if (surveying || stopped) return;
     surveying = true;
+    // Collect changes even while resources are loading. The observer queues
+    // them for the same idle slices and storm limits used after load.
+    observer = new MutationObserver(observed);
+    observer.observe(document, observerOptions);
     const root = document.documentElement;
     if (root) { look(root); roots.push(root); }
     // A page that moves within itself starts afresh.
     const fresh = () => { sawHidden(); if (document.documentElement) roots.push(document.documentElement); wake(); };
     addEventListener("popstate", fresh);
     try { globalThis.navigation?.addEventListener("currententrychange", fresh); } catch (_) {}
-    if (document.readyState === "complete") {
-      scheduleObserver();
-    } else {
-      addEventListener("load", () => {
-        if (stopped || !surveying) return;
-        if (document.documentElement) { roots.push(document.documentElement); wake(); }
-        scheduleObserver();
-      }, { once: true });
-    }
     wake();
   }
 
@@ -630,7 +607,6 @@
     swept.set(element, [element.style.getPropertyValue("display"), element.style.getPropertyPriority("display")]);
     sweptCount++;
     hide(element);
-    attachObserver();
   }
 
   // Shows a collapsed slot again once something it may show arrives
@@ -718,8 +694,6 @@
     clearTimeout(firstRetry);
     clearTimeout(proceduralTimer);
     clearTimeout(sweepTimer);
-    clearTimeout(observerTimer);
-    observerTimer = 0;
   }
 
   function apply(answer) {
@@ -741,11 +715,7 @@
     if (hides) { hasHidden = true; sawHidden(); scheduleSweep(200); }
     if (firstAnswer) {
       clearTimeout(firstRetry);
-      if (document.readyState === "loading") {
-        addEventListener("DOMContentLoaded", startSurvey, { once: true });
-      } else {
-        startSurvey();
-      }
+      startSurvey();
       if (document.readyState !== "complete") {
         addEventListener("load", () => setTimeout(() => scheduleSweep(0), 2000), { once: true });
       } else {
