@@ -6,35 +6,32 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Crest</title>
         <item>
-            <title>0.12.70</title>
-            <pubDate>Sat, 12 Dec 2026 23:49:45 +0000</pubDate>
+            <title>0.12.71</title>
+            <pubDate>Sun, 13 Dec 2026 00:56:37 +0000</pubDate>
             <link>https://crestbrowser.com/</link>
             <sparkle:channel>development</sparkle:channel>
-            <sparkle:version>1924</sparkle:version>
-            <sparkle:shortVersionString>0.12.70</sparkle:shortVersionString>
+            <sparkle:version>1926</sparkle:version>
+            <sparkle:shortVersionString>0.12.71</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <description sparkle:format="markdown"><![CDATA[## Highlights
 
+### Improved
+
+- The sidebar highlight blends from one pinned tab’s color to the next as it moves.
+
 ### Fixed
 
-- Clicking the × on a tab with Command or Shift held closes the tab instead of selecting it, in the sidebar and in the Space manager.
-- Close, Pin, Save and the other actions in a tab's menu work for every Space and Sub-Space in the Space manager, not only the Space the window shows.
-- Duplicating a tab, splitting tabs or moving them to another Space from the Space manager no longer switches the window to another Space or tab.
-- Show History and Collapse All Folders on a card in the Space manager act on that card's Space.
-- Middle-clicking a tab in the Space manager closes that tab in any Space, and never a second tab in the sidebar underneath.
-- Clicking in the Space manager no longer changes which tab of a split is active in the window underneath.
-- Clicking an unloaded tab of another Space in the Space manager opens that tab instead of a Start Page.
-- The reminder to update Crest on your other devices after you make a Sub-Space waits until the Space manager closes, so it no longer covers New Space and Done.
+- You can close several tabs in a row by clicking the same spot in the sidebar.
 
 ---
 
 Development builds contain the newest changes and may be less reliable than stable releases.
 
-[Release notes](https://crestbrowser.com/releases/mac/development/0.12.70/) · [View all changes](https://github.com/crest-browser/Crest/compare/f8d7a14c66008742f909028074100420285f0fcb...2f661eb37e7d629b5429e15edab23f2fea9b39c7) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/development-0.12.70-2026-12-12-1924-r924.1/Installer-Crest-0.12.70-development-2026-12-12-2f661eb.dmg)
+[Release notes](https://crestbrowser.com/releases/mac/development/0.12.71/) · [View all changes](https://github.com/crest-browser/Crest/compare/2f661eb37e7d629b5429e15edab23f2fea9b39c7...efd90fe52e516043fac8b3a8c6661941cbd7a30e) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/development-0.12.71-2026-12-13-1926-r926.1/Installer-Crest-0.12.71-development-2026-12-13-efd90fe.dmg)
 
 [Browse Development releases](https://github.com/crest-browser/Crest/releases?q=prerelease%3Atrue+%22Development+builds%22)
 ]]></description>
-            <enclosure url="https://github.com/crest-browser/Crest/releases/download/development-0.12.70-2026-12-12-1924-r924.1/Installer-Crest-0.12.70-development-2026-12-12-2f661eb.dmg" length="429123062" type="application/octet-stream" sparkle:edSignature="Pvpy5c4SuhCXzpWYim2OkIBueTdidWhA0zdL9+qzJmoxuloT77c4O1ADq9kaOen8wSl3BHqIuZzwfIqeH2IXBA=="/>
+            <enclosure url="https://github.com/crest-browser/Crest/releases/download/development-0.12.71-2026-12-13-1926-r926.1/Installer-Crest-0.12.71-development-2026-12-13-efd90fe.dmg" length="429260789" type="application/octet-stream" sparkle:edSignature="+hVdp67TpF45Qgt9Qj52UGGV071DiaUssOt/de1ZbrCV79uMIJofPg3ECRiU4COVcV2Y6bB2OtDXdAZ/jyPmCw=="/>
         </item>
         <item>
             <title>0.10.138</title>
@@ -96,6 +93,6 @@ Development builds contain the newest changes and may be less reliable than stab
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: Bk0E+ka8mPQWK6qEUoOhY4HDzmCoqHtYdZh4+iSvpBcCYcVfpACrgemJ0X9uSiA1DAfOm905McSkrdB0OwP9CQ==
-length: 7751
+edSignature: OzBdTyWWCQe6BfxZDnhzroeFE/wka5FpwtOgPvjB3XdTP/yZ3Rqz1B53RdpflXAIY+PF4jyGp/Gnqt9/dSofDg==
+length: 6905
 -->
