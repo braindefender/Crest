@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "channels": {
     "stable": "meet-pip-stays-open-after-peek",
-    "development": "space-cleanup-choice-kept",
+    "development": "password-settings-search-filters",
     "nightly": "mac-space-manager-sign-in-notice"
   }
 }
