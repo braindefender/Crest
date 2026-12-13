@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "channels": {
     "stable": "meet-pip-stays-open-after-peek",
-    "development": "address-names-the-page-on-screen",
+    "development": "very-long-page-titles",
     "nightly": "mac-space-manager-sign-in-notice"
   }
 }
