@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "channels": {
     "stable": "meet-pip-stays-open-after-peek",
-    "development": "desktop-dormant-tabs-on-space-return",
+    "development": "library-search-prompt-ellipsis",
     "nightly": "mac-space-manager-sign-in-notice"
   }
 }
