@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "channels": {
     "stable": "meet-pip-stays-open-after-peek",
-    "development": "pin-highlight-color-blend",
+    "development": "space-cleanup-choice-kept",
     "nightly": "mac-space-manager-sign-in-notice"
   }
 }
