@@ -3,6 +3,6 @@
   "channels": {
     "stable": "meet-pip-stays-open-after-peek",
     "development": "mac-space-manager-sign-in-notice",
-    "nightly": "dock-menu-icons-drawn-at-launch"
+    "nightly": "mac-space-manager-sign-in-notice"
   }
 }

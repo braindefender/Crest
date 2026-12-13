@@ -6,6 +6,46 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Crest</title>
         <item>
+            <title>0.12.70</title>
+            <pubDate>Sun, 13 Dec 2026 00:30:10 +0000</pubDate>
+            <link>https://crestbrowser.com/</link>
+            <sparkle:channel>nightly</sparkle:channel>
+            <sparkle:version>1925</sparkle:version>
+            <sparkle:shortVersionString>0.12.70</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## Highlights
+
+Showing the 12 most recent highlights from 19 user-facing changes.
+
+### Improved
+
+- The sidebar highlight glides into the pin you select and expands back into a row when you return to a regular tab.
+
+### Fixed
+
+- Ads a page adds while it loads are hidden right away again, instead of staying until the page finishes.
+- On Mac, quitting during a download no longer asks twice or leaves Crest open with blank pages.
+- Pinned tab icons stay in place while the sidebar highlight glides to, from and between them.
+- Clicking the × on a tab with Command or Shift held closes the tab instead of selecting it, in the sidebar and in the Space manager.
+- Close, Pin, Save and the other actions in a tab's menu work for every Space and Sub-Space in the Space manager, not only the Space the window shows.
+- Duplicating a tab, splitting tabs or moving them to another Space from the Space manager no longer switches the window to another Space or tab.
+- Show History and Collapse All Folders on a card in the Space manager act on that card's Space.
+- Middle-clicking a tab in the Space manager closes that tab in any Space, and never a second tab in the sidebar underneath.
+- Clicking in the Space manager no longer changes which tab of a split is active in the window underneath.
+- Clicking an unloaded tab of another Space in the Space manager opens that tab instead of a Start Page.
+- The reminder to update Crest on your other devices after you make a Sub-Space waits until the Space manager closes, so it no longer covers New Space and Done.
+
+---
+
+Nightly builds contain the newest changes and may be less reliable than stable releases.
+
+[Release notes](https://crestbrowser.com/releases/mac/nightly/0.12.70/) · [View all changes](https://github.com/crest-browser/Crest/compare/a05081c0dec7a65baa53ea1ab2f0f18b8259e31e...2f661eb37e7d629b5429e15edab23f2fea9b39c7) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/nightly-0.12.70-2026-12-13-1925-r925.1/Installer-Crest-0.12.70-nightly-2026-12-13-2f661eb.dmg)
+
+[Browse Nightly releases](https://github.com/crest-browser/Crest/releases?q=prerelease%3Atrue+%22Nightly+builds%22)
+]]></description>
+            <enclosure url="https://github.com/crest-browser/Crest/releases/download/nightly-0.12.70-2026-12-13-1925-r925.1/Installer-Crest-0.12.70-nightly-2026-12-13-2f661eb.dmg" length="429204461" type="application/octet-stream" sparkle:edSignature="CnOctH0cDPopeHVXep0MDjE7oB2IsMuMZTwpn8hRJBpJRs5zDhJA3wofx+wD7qMEx+yR3AFSN02m0E1D0uwBCQ=="/>
+        </item>
+        <item>
             <title>0.12.65</title>
             <pubDate>Sat, 12 Dec 2026 01:54:16 +0000</pubDate>
             <link>https://crestbrowser.com/</link>
@@ -591,6 +631,6 @@ Nightly builds contain the newest changes and may be less reliable than stable r
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: kOtpkao+5M99Uug7QE5Ww4MUqZvf2+NJckbPB7b7+mBTMFj1bDGbphCGjUC8zFZ6Dj5o9vi7/rAVkPC/3JXBAw==
-length: 58435
+edSignature: 3Je0KoWbLq+53GSIRVtbsfzXpw2K6AW3gUx6ZsMRD5rueApJzX3jjXCGngR8At8QtQ8tD/v+bmKSNr8u9gMHAw==
+length: 61469
 -->
