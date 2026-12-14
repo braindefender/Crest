@@ -346,8 +346,9 @@ records, merging, ordering, scheduling and the payload codec.
   beside it for 30 days, on this device only, and is weighed again once the
   archive record arrives. Closing a tab on a page that never syncs sends no
   archive record, so a tab this device took back out of the archive outlives
-  three such deletions and then closes. A device's own cleanup keeps the tab's
-  record the same way, with what other devices do to the tab meanwhile. When
+  three such deletions and then closes. Both a device's own cleanup and one
+  confirmed by a synced archive keep the tab's record the same way, with
+  what other devices do to the tab meanwhile. When
   the Space arrives and had already chosen to keep the tab before the cleanup
   ran, the device opens the tab again by itself. The person's close of that
   tab on another device stands over the cleanup, whenever it arrives. A

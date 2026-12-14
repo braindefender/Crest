@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {
+      "id": "sync-cleanup-before-space",
+      "category": "fixed",
+      "message": "Tabs archived by another device now reopen if your Space’s setting to keep them arrives later during sync."
+    }
+  ]
+}
