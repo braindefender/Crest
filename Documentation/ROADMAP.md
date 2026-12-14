@@ -7,6 +7,7 @@ status; release milestones hold the actionable issue descriptions.
 
 ## Published releases
 
+- [Crest 0.12.0](https://github.com/crest-browser/Crest/releases/tag/v0.12.0) — [release scope and completed work](https://github.com/crest-browser/Crest/milestone/8?closed=1).
 - [Crest 0.11.0](https://github.com/crest-browser/Crest/releases/tag/v0.11.0) — [release scope and completed work](https://github.com/crest-browser/Crest/milestone/7?closed=1).
 - [Crest 0.10.24](https://github.com/crest-browser/Crest/releases/tag/v0.10.24) — [release scope and completed work](https://github.com/crest-browser/Crest/milestone/6?closed=1).
 - [Crest 0.9.1](https://github.com/crest-browser/Crest/releases/tag/v0.9.1) — [release scope and completed work](https://github.com/crest-browser/Crest/milestone/5?closed=1).
