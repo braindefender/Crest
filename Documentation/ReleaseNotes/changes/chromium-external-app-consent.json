@@ -1,0 +1,10 @@
+{
+  "entries": [
+    {
+      "id": "chromium-external-app-consent",
+      "category": "fixed",
+      "message": "Chromium pages now ask before opening another app and respect the choices you saved for each site in a Space.",
+      "platforms": ["mac"]
+    }
+  ]
+}
