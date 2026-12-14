@@ -4,6 +4,11 @@
       "id": "responsive-empty-ad-slots",
       "category": "fixed",
       "message": "Pages with thousands of empty ad slots stay responsive while Ad Blocking hides them."
+    },
+    {
+      "id": "restore-content-in-nested-ad-slots",
+      "category": "fixed",
+      "message": "Ad Blocking shows content that loads later inside nested ad slots."
     }
   ]
 }

@@ -682,8 +682,8 @@
     }
   }
 
-  // Shows a collapsed slot again once something it may show arrives
-  // inside it; the next sweep looks at it afresh, a few times at most.
+  // Separate passes can hide both a named slot and its labelled parent.
+  // Show every collapsed ancestor of new content before the page paints.
   function restoreIfFilled(record) {
     if (!sweptCount) return;
     const fills = [...record.addedNodes].some((node) => node.nodeType === 1
@@ -698,7 +698,7 @@
       restores.set(node, (restores.get(node) ?? 0) + 1);
       try { node.style.setProperty("display", kept[0], kept[1]); } catch (_) {}
       scheduleSweep(500);
-      return;
+      if (!sweptCount) return;
     }
   }
 
