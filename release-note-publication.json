@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "channels": {
     "stable": "meet-pip-stays-open-after-peek",
-    "development": "palette-exact-open-tab-title",
+    "development": "peek-releases-with-source-tab",
     "nightly": "library-search-prompt-ellipsis"
   }
 }
