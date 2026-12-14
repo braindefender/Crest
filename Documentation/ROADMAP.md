@@ -42,12 +42,12 @@ the live status for each issue.
 - [ ] [bug: Preserve sidebar state and page state when moving a tab to another window/display](https://github.com/crest-browser/Crest/issues/477)
 - [ ] [feature: Support multiple Private Browsing windows](https://github.com/crest-browser/Crest/issues/481)
 - [ ] [feature: Share one extension install across chosen Spaces](https://github.com/crest-browser/Crest/issues/527)
-- [ ] [Keep a Quick Window from another app clear of a new tab's keyboard on iPhone](https://github.com/crest-browser/Crest/issues/563)
-- [ ] [Say so when a link from another app needs a locked Space](https://github.com/crest-browser/Crest/issues/564)
 
 #### Completed
 
 - [x] [feature: Reorder Spaces in the drawer and rearrange the extension bar below the address bar](https://github.com/crest-browser/Crest/issues/339)
+- [x] [Keep a Quick Window from another app clear of a new tab's keyboard on iPhone](https://github.com/crest-browser/Crest/issues/563)
+- [x] [Say so when a link from another app needs a locked Space](https://github.com/crest-browser/Crest/issues/564)
 
 <!-- crest-roadmap-sync:end -->
 
