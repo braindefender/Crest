@@ -316,7 +316,7 @@ for the next journal saved, since the journal is the largest part and a crash
 that loses it only uploads the same versions once more. The core
 publishes `Saved(revision)` and `StorageFailed(reason)`; the `PendingSave`
 query names the newest revision not yet on disk and has it written at once.
-Quitting and backgrounding wait for it.
+Quitting and backgrounding wait for it, and the Mac asks as it goes to sleep.
 Private, temporary and borrowed workspaces stay in memory.
 
 An unreadable file opens native recovery UI before browser services or sync
