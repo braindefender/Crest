@@ -652,15 +652,34 @@
     return true;
   }
 
-  function collapseIfEmpty(element) {
-    if (!element || swept.has(element) || element === document.body || element === document.documentElement) return;
+  function measureSlot(element, emptySlots) {
+    if (emptySlots.has(element) || swept.has(element) || element === document.body || element === document.documentElement) return;
     if ((restores.get(element) ?? 0) >= maximumRestores) return;
     const box = element.getBoundingClientRect();
     if (box.height < 40 || box.width < 100 || !showsNothing(element)) return;
-    swept.set(element, [element.style.getPropertyValue("display"), element.style.getPropertyPriority("display")]);
-    sweptCount++;
-    hide(element);
-    resumeObserver();
+    emptySlots.set(element, [element.style.getPropertyValue("display"), element.style.getPropertyPriority("display")]);
+  }
+
+  function collapseSlots(emptySlots) {
+    // Only hide the outermost slots so new content inside a nested slot can show again.
+    // Remember the answer for shared ancestors so each ancestor is walked at most once.
+    const nested = new Map();
+    const ancestors = [];
+    for (const [element, display] of emptySlots) {
+      let parent = parentOf.call(element);
+      while (parent && !emptySlots.has(parent) && !nested.has(parent)) {
+        ancestors.push(parent);
+        parent = parentOf.call(parent);
+      }
+      const insideSlot = parent !== null && (emptySlots.has(parent) || nested.get(parent));
+      for (const ancestor of ancestors) nested.set(ancestor, insideSlot);
+      ancestors.length = 0;
+      if (insideSlot) continue;
+      swept.set(element, display);
+      sweptCount++;
+      hide(element);
+      resumeObserver();
+    }
   }
 
   // Shows a collapsed slot again once something it may show arrives
@@ -692,13 +711,17 @@
       return;
     }
     const started = performance.now();
+    // Measure each group before changing display so the layout is shared by its reads.
+    const emptySlots = new Map();
     for (const element of slotCandidates) {
       try {
         if (!connected.call(element)) { slotCandidates.delete(element); continue; }
-        if (namedAsSlot(element)) collapseIfEmpty(element);
+        if (namedAsSlot(element)) measureSlot(element, emptySlots);
         else slotCandidates.delete(element);
       } catch (_) { slotCandidates.delete(element); }
     }
+    collapseSlots(emptySlots);
+    emptySlots.clear();
     const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (texts.nextNode()) {
       try {
@@ -708,10 +731,11 @@
         if (!text || !adLabel.test(text)) continue;
         let holder = parentOf.call(texts.currentNode);
         for (let level = 0; holder && level < 3; level++, holder = parentOf.call(holder)) {
-          if (holder.getBoundingClientRect().height >= 40) { collapseIfEmpty(holder); break; }
+          if (holder.getBoundingClientRect().height >= 40) { measureSlot(holder, emptySlots); break; }
         }
       } catch (_) {}
     }
+    collapseSlots(emptySlots);
     sweepCost = performance.now() - started;
   }
 
