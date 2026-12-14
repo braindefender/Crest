@@ -4,6 +4,16 @@
       "id": "sync-cleanup-before-space",
       "category": "fixed",
       "message": "Tabs archived by another device now reopen if your Space’s setting to keep them arrives later during sync."
+    },
+    {
+      "id": "sync-restored-archive-replay",
+      "category": "fixed",
+      "message": "Restored tabs stay open when another device syncs the same Archive entry again."
+    },
+    {
+      "id": "sync-recovered-tab-rename",
+      "category": "fixed",
+      "message": "A tab reopened after cleanup because you used it on another device keeps your custom name."
     }
   ]
 }

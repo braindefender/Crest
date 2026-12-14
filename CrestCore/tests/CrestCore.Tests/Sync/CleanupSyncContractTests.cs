@@ -66,6 +66,43 @@ public sealed partial class BrowserContractsTests {
         foreach (var device in new[] { inUse, away }) AssertOpen(device, space, tabs);
     }
 
+    /// An away device can send the same archive again at a higher clock
+    /// after the person has already restored the tab. Only a new close,
+    /// or a deliberate deletion, should put it back in the archive.
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void ARepeatedArchiveCannotCloseATabRestoredSince(bool knewTab) {
+        var (space, tab, away, shown) = (Fixed(1_717), Fixed(1_718), Fixed(1_719), Fixed(1_722));
+        var session = CleanupSession(space, CurrentTabCleanup.Never, HoursAgo(24), knewTab ? [shown, tab] : [shown]);
+        using var device = new SyncingDevice(session, CloudHolding(session, 1_720)(1_721));
+        var window = device.Open(space, shown);
+        var closed = HoursAgo(2);
+        var archived = ArchivedOf(TabValue(TabOf(tab, activated: HoursAgo(24)), space), closed);
+        var entry = SavedRecord(SyncRecordKind.Archive, archived, 1_000, away);
+        if (knewTab) device.Merge(entry, TombstoneRecord(SyncRecordKind.Tab, tab, space, 1_001, away, SyncDeletionReason.Superseded, closed));
+        else device.Merge(entry);
+        AssertArchived(device, space, tab);
+        device.Edit(workspace => new RestoreArchivedTab(workspace, window, space, tab));
+        device.MarkUploaded();
+
+        using var returning = new SyncingDevice(device.Session, device.Journal);
+        var replay = SavedRecord(SyncRecordKind.Archive, archived.DeepClone().AsObject(), 2_000, away);
+        returning.Merge(replay);
+        AssertOpen(returning, space, tab);
+        Assert.Contains(Name(SyncRecordKind.Archive, tab), returning.Journal.Pending);
+        returning.MarkUploaded();
+        returning.Merge(replay);
+        Assert.Empty(returning.Journal.Pending);
+        returning.Merge(TombstoneRecord(SyncRecordKind.Tab, tab, space, 2_001, away, SyncDeletionReason.Superseded, closed));
+        AssertOpen(returning, space, tab);
+
+        var later = HoursAgo(-1);
+        returning.Merge(SavedRecord(SyncRecordKind.Archive, ArchivedOf(TabValue(TabOf(tab), space), later), 3_000, away),
+            TombstoneRecord(SyncRecordKind.Tab, tab, space, 3_001, away, SyncDeletionReason.Superseded, later));
+        AssertArchived(returning, space, tab);
+    }
+
     /// A tab nobody used for as long as its Space asks is archived on every
     /// device by the first that sweeps it, whatever the others last did with it.
     [Fact]
@@ -467,12 +504,14 @@ public sealed partial class BrowserContractsTests {
         var stale = CleanupSession(space, CurrentTabCleanup.After12Hours, HoursAgo(24 * 5), used);
         using var away = new SyncingDevice(stale, ClockAhead(CloudHolding(stale, 1_655)(1_656), by: 100));
         var browsed = Browsed(away, used, HoursAgo(1), clock, other);
+        away.Edit(workspace => new RenameTab(workspace, space, used, "Trip"));
 
         away.Edit(workspace => new SweepExpiredRecords(workspace));
         AssertArchived(away, space, used);
         away.Merge(browsed);
 
         AssertShows(away, space, used, NewerPage);
+        Assert.Equal("Trip", away.Journal.Value(SyncRecordKind.Tab, used)!["customTitle"]?.GetValue<string>());
     }
 
     /// What another device did with a tab before it closed for good reaches this
