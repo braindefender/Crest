@@ -44,6 +44,18 @@ jobs:
         shell: bash
         run: |
           echo "Updates snapshot: $(git rev-parse HEAD)"
+          # Pages replaces the whole site. A missing feed would disappear
+          # from both the upload and the checksums used to verify it.
+          for feed in appcast.xml appcast-webkit.xml \
+              appcast-development.xml appcast-development-webkit.xml \
+              appcast-experimental.xml appcast-experimental-webkit.xml \
+              appcast-development-windows.xml; do
+            if [[ ! -s "$feed" ]]; then
+              echo "Missing or empty update feed: $feed" >&2
+              exit 1
+            fi
+          done
+
           appcasts="$(sha256sum -- appcast*.xml)"
           printf 'appcasts<<APPCASTS\n%s\nAPPCASTS\n' "$appcasts" >> "$GITHUB_OUTPUT"
 
