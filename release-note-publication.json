@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "channels": {
     "stable": "meet-pip-stays-open-after-peek",
-    "development": "sidebar-space-manager-button",
+    "development": "mac-close-fill-suggestions",
     "nightly": "library-search-prompt-ellipsis"
   }
 }
