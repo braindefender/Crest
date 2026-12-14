@@ -315,6 +315,14 @@ public sealed class NativeSyncJournal {
             // have left already.
             if (type == SyncPayloadType.Tab && deletion.IsCleanup)
                 draft.Records[name] = new SyncJournalRecord(draft.Records[name]).Keeping(new(record.KeepingNone()), now);
+            // Remember the archive the person just restored, so another
+            // device writing it again cannot close the tab a second time.
+            if (type == SyncPayloadType.Archive && deletion == SyncDeletionReason.Superseded) {
+                string tab = SyncRecordKind.Tab.RecordName(record.Id);
+                if (desired.TryGetValue(tab, out var opened) && Id(PayloadSpace(opened)) == record.SpaceId
+                    && (!records.TryGetValue(tab, out var prior) || new SyncJournalRecord(prior).IsTombstone))
+                    draft.Records[name] = new SyncJournalRecord(draft.Records[name]).Restoring(value, now);
+            }
             draft.Pending.Add(name);
         }
         return draft.Finish();
@@ -353,6 +361,10 @@ public sealed class NativeSyncJournal {
                 continue;
             }
             var (last, other) = (new SyncJournalRecord(local), new SyncJournalRecord(remote));
+            if (last.RepeatsRestoredArchive(other)) {
+                if (other.Version.CompareTo(last.Version) > 0) draft.WriteAgain(name);
+                continue;
+            }
             bool awaits = cleanups.AwaitsArchive(other);
             bool cleanup = cleanups.ConfirmsCleanup(other);
             if (last is { IsTombstone: true, BeforeDeletion: { } cleaned } && last.KindName == SyncRecordKind.Tab.Name) {
@@ -367,6 +379,9 @@ public sealed class NativeSyncJournal {
             }
             var resolved = cleanups.KeptOpen(local, remote, device)
                 ?? (SyncTabCleanups.Outranks(other, last.BeforeDeletion ?? last) ? remote : NativeSyncEvaluator.Resolve(local, remote));
+            if (last is { IsTombstone: true, BeforeDeletion: { } prior } && last.KindName == SyncRecordKind.Tab.Name
+                && !other.IsTombstone && !new SyncJournalRecord(resolved).IsTombstone)
+                resolved = NativeSyncEvaluator.MergeFields(prior, other, winner: 1);
             draft.Records[name] = resolved;
             // An acknowledged local winner does not become pending merely
             // because a fetch races an older server version. A tab that outlived
@@ -627,7 +642,7 @@ public sealed class NativeSyncJournal {
     internal NativeSyncJournal Fitting(int limit = MaximumBytes) {
         if (Size() <= limit) return this;
         var lean = new NativeSyncJournal(metadata.DeepClone().AsObject(), records.ToDictionary(item => item.Key,
-            item => new SyncJournalRecord(item.Value) is { BeforeDeletion: not null } record ? record.KeepingNone() : item.Value,
+            item => new SyncJournalRecord(item.Value) is { KeptAt: not null } record ? record.KeepingNone() : item.Value,
             StringComparer.Ordinal), pending, stagedHistory);
         return lean.Size() <= limit ? lean : throw new BrowserRuleException(BrowserRule.SyncSizeLimit);
     }
