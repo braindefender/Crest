@@ -310,10 +310,14 @@ loads, and ten for what a page reports about the document it already shows,
 such as a new title or a move within it. The first revision that waits less
 takes the others along. Commits whose effects outside the core depend on
 the file save before they return: sync commits with their journal, Space
-deletion, imports, batches, cross-Space moves and workspace transfers. The core
+deletion, imports, batches, cross-Space moves and workspace transfers. One sync
+commit doesn't: the cloud's word that it saved uploads waits up to five minutes
+for the next journal saved, since the journal is the largest part and a crash
+that loses it only uploads the same versions once more. The core
 publishes `Saved(revision)` and `StorageFailed(reason)`; the `PendingSave`
-query names the newest revision not yet on disk, and quitting and backgrounding
-wait for it. Private, temporary and borrowed workspaces stay in memory.
+query names the newest revision not yet on disk and has it written at once.
+Quitting and backgrounding wait for it.
+Private, temporary and borrowed workspaces stay in memory.
 
 An unreadable file opens native recovery UI before browser services or sync
 start. `crest_app_restore`, while no app has the directory open, validates the

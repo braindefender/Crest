@@ -341,12 +341,92 @@ public sealed unsafe partial class BrowserContractsTests {
         using var app = new CrestApp(new AppConfiguration(directory.Path, DevicePlatform.Desktop));
         app.Send(Adoption(document, journal));
         app.Send(Renaming(TestWorkspaces.OpenStored(app).Workspace, document, "Edited before staging"));
-        app.Send(new AcknowledgeUploads([new(new(SyncRecordKind.Tab, fixture.Tab), new SyncVersion(9, device))]));
+        // The cloud saved a later version of a record this device took back meanwhile, so the journal writes it again,
+        // which is on disk once the intent returns.
+        app.Send(new AcknowledgeUploads([new(new(SyncRecordKind.Tab, fixture.Tab), new SyncVersion(10, device))]));
 
         // Whichever write came first, the journal is on disk with the session it followed.
         var stored = StoredParts(directory.File);
         Assert.True(stored["journal"].AsSpan().SequenceEqual(app.StoredSync!.Snapshot.Read()));
+        Assert.True(SyncVersionOf(JsonNode.Parse(stored["journal"])!["records"]!.AsArray()
+            .Single(record => Guid.Parse(record!["id"]!["value"]!.GetValue<string>()) == fixture.Tab)!["version"]!).Clock > 9);
         Assert.Equal("Edited before staging", StoredCore(stored)["spaces"]![0]!["tabs"]![0]!["customTitle"]!.GetValue<string>());
+    }
+
+    /// The journal that takes the cloud's word for an upload waits for a later
+    /// save, which must never leave one behind where the app may end.
+    [Fact]
+    public void AConfirmedUploadWaitsUntilAFlushARetryOrAQuitWritesIt() {
+        using var directory = new StorageDirectory();
+        byte[] settled;
+        using (var stored = StoredSyncing(directory, SavedSession().Document)) {
+            var app = stored.App;
+            var uploads = Uploads(app);
+            Assert.True(uploads.Count > 2);
+
+            // It waits, though everything else the file was handed is saved.
+            app.Send(new AcknowledgeUploads([uploads[0]]));
+            Thread.Sleep(2 * Durability.WriteBehind.Delay);
+            Assert.Equal(uploads.Count - 1, app.Query(new PendingUploads()).Records.Count);
+            Assert.Equal(uploads.Count, StoredPending());
+
+            // A flush waits for it.
+            Flush(app);
+            Assert.Equal(uploads.Count - 1, StoredPending());
+            Assert.Null(app.Query(new PendingSave()).Revision);
+
+            // A failed one leaves it for the next, and tells the caller that waits.
+            app.Send(new AcknowledgeUploads([uploads[1]]));
+            RefuseWrites(directory.File, "journal");
+            Assert.NotNull(app.Query(new PendingSave()).Revision);
+            Assert.Contains(DrainUntil(app, changes => changes.OfType<StorageFailed>().Any()), change => change is StorageFailed);
+            AcceptWrites(directory.File);
+            Flush(app);
+            Assert.Equal(uploads.Count - 2, StoredPending());
+
+            app.Send(new AcknowledgeUploads([uploads[2]]));
+            settled = stored.Sync.Snapshot.Read();
+            Assert.NotEqual(settled, StoredParts(directory.File)["journal"]);
+        }
+        // Quitting writes what still waits.
+        Assert.Equal(settled, StoredParts(directory.File)["journal"]);
+
+        int StoredPending() => JsonNode.Parse(StoredParts(directory.File)["journal"])!["pendingRecordIDs"]!.AsArray().Count;
+    }
+
+    [Fact]
+    public void AConfirmationACrashLosesUploadsTheSameVersionsOnceMoreAndEndsWithTheSameJournal() {
+        using var directory = new StorageDirectory();
+        using var crashed = new StorageDirectory();
+        using var stored = StoredSyncing(directory, SavedSession().Document);
+        var uploads = Uploads(stored.App);
+        stored.App.Send(new AcknowledgeUploads(uploads));
+        Assert.Empty(stored.App.Query(new PendingUploads()).Records);
+        // What the disk holds as the process ends without another write.
+        foreach (string file in Directory.GetFiles(directory.Path)) File.Copy(file, Path.Combine(crashed.Path, Path.GetFileName(file)));
+
+        using var relaunched = new CrestApp(new AppConfiguration(crashed.Path, DevicePlatform.Desktop));
+        _ = TestWorkspaces.OpenStored(relaunched);
+        relaunched.StoredSync!.Flush();
+        Assert.Equal(uploads, Uploads(relaunched));
+        relaunched.Send(new AcknowledgeUploads(uploads));
+        Flush(relaunched);
+
+        Assert.Empty(relaunched.Query(new PendingUploads()).Records);
+        Assert.Equal(stored.Sync.Snapshot.Read(), StoredParts(crashed.File)["journal"]);
+    }
+
+    /// Every record of `app` that waits to upload, at the version the cloud
+    /// would save it at.
+    private static IReadOnlyList<UploadedRecord> Uploads(CrestApp app) =>
+        [.. app.Query(new RecordsToUpload(app.Query(new PendingUploads()).Records)).Records
+            .Select(record => new UploadedRecord(new(record.Kind, record.Id), record.Version))];
+
+    /// Waits until everything `app` accepted is on disk, as a quit does.
+    private static void Flush(CrestApp app) {
+        long pending = Assert.NotNull(app.Query(new PendingSave()).Revision);
+        Assert.Contains(DrainUntil(app, changes => changes.OfType<Saved>().Any(saved => saved.Revision >= pending)),
+            change => change is Saved saved && saved.Revision >= pending);
     }
 
     [Fact]

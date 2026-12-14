@@ -565,6 +565,10 @@ public sealed class NativeSyncJournal {
         return stagedHistory is { } staged ? draft.Finish().WithStagedHistory(staged) : draft.Finish();
     }
 
+    /// Whether this journal, an update of `earlier`, left every record as it
+    /// was, so the two differ only in which of them wait to upload.
+    internal bool HoldsRecordsOf(NativeSyncJournal earlier) => ReferenceEquals(records, earlier.records);
+
     /// How this journal compares with `cloud`, every record the cloud holds;
     /// see `CloudContentComparison`. A journal that `holdsNothing` counts as
     /// empty. A cloud record this build cannot read is left out, as the
