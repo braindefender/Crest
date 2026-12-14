@@ -186,7 +186,7 @@ public sealed unsafe partial class BrowserContractsTests {
     /// likes must not have the session written each time, and nothing a person
     /// does may wait behind it.
     [Fact]
-    public void APageReportWaitsToBeSavedAndAnEditOrALoadTakesItAlong() {
+    public void APageReportWaitsToBeSavedAndAnEditALoadOrAFlushTakesItAlong() {
         using var directory = new StorageDirectory();
         var document = SavedSession().Document["session"]!.AsObject();
         using var app = new CrestApp(new AppConfiguration(directory.Path, DevicePlatform.Desktop));
@@ -215,6 +215,12 @@ public sealed unsafe partial class BrowserContractsTests {
         Move(app, engine, page, "https://feed.example/other", "Second post");
         Browse(app, engine, page, "https://news.example/", "News");
         Assert.True(IsStored("News"));
+
+        // A flush does not leave it to the stage it waits for, which may outlast a quit's limit or, as here, fail.
+        Move(app, engine, page, "https://news.example/more", "More news");
+        RefuseWrites(directory.File, "journal");
+        app.SettleSync();
+        Assert.True(IsStored("More news"));
 
         bool HoldsTitle(string title) =>
             StoredCore(StoredParts(directory.File))["spaces"]![0]!["tabs"]![0]!["title"]!.GetValue<string>() == title;

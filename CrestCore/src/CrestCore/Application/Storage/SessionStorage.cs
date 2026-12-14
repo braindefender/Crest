@@ -430,6 +430,15 @@ internal sealed partial class SessionStorage : IDisposable {
     public void Expedite() {
         lock (queue) {
             OweConfirmed();
+            WriteNow();
+        }
+    }
+
+    /// Has the worker save what is unsaved now instead of after its delay, and
+    /// leaves a journal that waits with the cloud's word waiting, for a caller
+    /// about to stage a newer one.
+    public void WriteNow() {
+        lock (queue) {
             if (pending is null && pendingDevice is null && pendingJournal is null) return;
             WriteWithin(TimeSpan.Zero);
         }
