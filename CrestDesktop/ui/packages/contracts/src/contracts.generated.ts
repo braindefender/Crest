@@ -6,7 +6,7 @@ import { WireReader, WireWriter } from "./wire";
 import { type PluralForms, TextFormat } from "./TextFormat";
 
 /** SHA-256 of the canonical contract schema, which the core refuses any other than. */
-export const fingerprint = Uint8Array.of(0xc8, 0x95, 0xd0, 0xcf, 0x3a, 0x00, 0xc4, 0x32, 0x8a, 0x25, 0x57, 0xda, 0x2f, 0x12, 0x06, 0xc5, 0xb8, 0xf2, 0x52, 0x8e, 0x21, 0xae, 0xd2, 0xba, 0x8a, 0x7f, 0xc7, 0x2a, 0xb0, 0x82, 0xc1, 0x5c);
+export const fingerprint = Uint8Array.of(0x24, 0xd5, 0xec, 0x5b, 0x05, 0xd9, 0x47, 0x17, 0x56, 0x62, 0x34, 0x2d, 0x80, 0xb7, 0x7e, 0x44, 0x7e, 0xaa, 0xdb, 0x4c, 0x7f, 0xa1, 0x4c, 0x95, 0x23, 0xe9, 0x2a, 0x7f, 0x64, 0x61, 0xe7, 0xcc);
 /** SHA-256 of the engine contract alone, which an engine binding registers with. */
 export const engineFingerprint = Uint8Array.of(0xea, 0x3e, 0xd0, 0xd9, 0x77, 0x59, 0x8d, 0x98, 0x86, 0x78, 0x71, 0xe1, 0x27, 0xfc, 0x1f, 0x9a, 0x36, 0x48, 0x11, 0xa2, 0x8c, 0xc9, 0x69, 0x8d, 0xd1, 0xa8, 0x6f, 0xea, 0x11, 0x94, 0xc9, 0xba);
 
@@ -17065,6 +17065,7 @@ export interface FolderState {
     readonly displaySymbol: string;
     readonly displayColor: BrandColor;
     readonly inkTone: SpaceTextTone;
+    readonly collapsesWithAll: boolean;
 }
 /** What the interface sends of a `FolderState`: its fields, without the values the core resolves. */
 export interface FolderStateSeed {
@@ -22731,6 +22732,7 @@ export interface SecureOriginVerdict {
 export interface SelectAllSidebarItems {
     readonly $kind: "SelectAllSidebarItems";
     readonly spaceId: string;
+    readonly sections: readonly TabPlacement[] | null;
 }
 export function SelectAllSidebarItems(fields: Omit<SelectAllSidebarItems, "$kind">): SelectAllSidebarItems {
     return { $kind: "SelectAllSidebarItems", ...fields };
@@ -43751,7 +43753,8 @@ export function readFolderState(reader: WireReader): FolderState {
     const displaySymbol = reader.readString();
     const displayColor = readBrandColor(reader);
     const inkTone = readSpaceTextTone(reader);
-    return { id, location, title, symbol, color, parentId, isCollapsed, collapseModifiedAt, orderAnchorTabId, isGroup, madeByTidy, displaySymbol, displayColor, inkTone };
+    const collapsesWithAll = reader.readBool();
+    return { id, location, title, symbol, color, parentId, isCollapsed, collapseModifiedAt, orderAnchorTabId, isGroup, madeByTidy, displaySymbol, displayColor, inkTone, collapsesWithAll };
 }
 export function writeFolderState(writer: WireWriter, value: FolderState): void {
     writer.writeGuid(value.id);
@@ -43793,6 +43796,7 @@ export function writeFolderState(writer: WireWriter, value: FolderState): void {
     writer.writeString(value.displaySymbol);
     writeBrandColor(writer, value.displayColor);
     writeSpaceTextTone(writer, value.inkTone);
+    writer.writeBool(value.collapsesWithAll);
 }
 
 export function readFolderStateSeed(reader: WireReader): FolderStateSeed {
@@ -52080,10 +52084,20 @@ export function writeSecureOriginVerdict(writer: WireWriter, value: SecureOrigin
 
 export function readSelectAllSidebarItems(reader: WireReader): SelectAllSidebarItems {
     const spaceId = reader.readGuid();
-    return { $kind: "SelectAllSidebarItems", spaceId };
+    const sections = (reader.readPresence() ? reader.readList(() => readTabPlacement(reader)) : null);
+    return { $kind: "SelectAllSidebarItems", spaceId, sections };
 }
 export function writeSelectAllSidebarItems(writer: WireWriter, value: SelectAllSidebarItems): void {
     writer.writeGuid(value.spaceId);
+    if (value.sections !== null && value.sections !== undefined) {
+        writer.writePresence(true);
+        writer.writeCount(value.sections.length);
+        for (const sectionsValueItem of value.sections) {
+            writeTabPlacement(writer, sectionsValueItem);
+        }
+    } else {
+        writer.writePresence(false);
+    }
 }
 
 export function readSelectDefaultEngine(reader: WireReader): SelectDefaultEngine {
