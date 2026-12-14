@@ -11,6 +11,18 @@
       "category": "fixed",
       "message": "A Peek no longer goes blank when you open another window, or open or close a Peek there.",
       "platforms": ["mac"]
+    },
+    {
+      "id": "mac-shared-tab-unload",
+      "category": "fixed",
+      "message": "Unloading a saved or pinned tab keeps its page open in other windows still showing it and leaves Peeks in other Spaces alone.",
+      "platforms": ["mac"]
+    },
+    {
+      "id": "mac-keep-selection-on-cancelled-unload",
+      "category": "fixed",
+      "message": "Choosing Stay on Page when unloading several tabs keeps those tabs selected.",
+      "platforms": ["mac"]
     }
   ]
 }
