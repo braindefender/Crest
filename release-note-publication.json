@@ -3,6 +3,6 @@
   "channels": {
     "stable": "meet-pip-stays-open-after-peek",
     "development": "library-search-prompt-ellipsis",
-    "nightly": "mac-space-manager-sign-in-notice"
+    "nightly": "library-search-prompt-ellipsis"
   }
 }
