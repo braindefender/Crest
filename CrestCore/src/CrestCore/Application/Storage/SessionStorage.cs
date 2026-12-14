@@ -63,6 +63,10 @@ internal sealed partial class SessionStorage : IDisposable {
     /// The rollback journal SQLite keeps beside a checkpoint copy while it writes.
     private const string RollbackJournalSuffix = "-journal";
     private const int StorageVersion = 1;
+    /// How many pages the WAL gathers before SQLite copies them into the file:
+    /// 32 MB. Each save writes a changed part whole, so a page is often written
+    /// again before then, and is copied once.
+    private const int WalPages = 8192;
     private const UnixFileMode OwnerOnly = UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute;
 
     #endregion
@@ -178,6 +182,7 @@ internal sealed partial class SessionStorage : IDisposable {
                     migrated = true;
                 }
                 connection.Execute("PRAGMA synchronous=FULL");
+                connection.Execute($"PRAGMA wal_autocheckpoint={WalPages}");
                 if (version != StorageVersion || !connection.HasExpectedSchema()) {
                     connection.InTransaction(() => {
                         connection.Execute("CREATE TABLE IF NOT EXISTS checkpoint (part TEXT PRIMARY KEY, data BLOB NOT NULL)");
