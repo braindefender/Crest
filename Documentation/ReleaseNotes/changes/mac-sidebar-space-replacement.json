@@ -1,0 +1,10 @@
+{
+  "entries": [
+    {
+      "id": "mac-sidebar-space-replacement",
+      "category": "internal",
+      "message": "The Mac sidebar avoids a SwiftUI layout cycle when closing a private browsing session replaces its Space.",
+      "platforms": ["mac"]
+    }
+  ]
+}
