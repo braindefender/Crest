@@ -1,0 +1,10 @@
+{
+  "entries": [
+    {
+      "id": "desktop-batch-unload-hidden-peek",
+      "category": "fixed",
+      "platforms": ["windows", "linux"],
+      "message": "Unloading selected tabs closes their Peeks even when another window already unloaded a tab, and asks before discarding unsaved changes."
+    }
+  ]
+}
