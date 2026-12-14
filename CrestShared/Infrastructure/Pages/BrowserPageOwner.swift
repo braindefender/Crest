@@ -40,6 +40,10 @@ protocol BrowserPageOwner: AnyObject, BrowserTabCopying, BrowserTabLinkProviding
     func prepareRelock(of space: SpaceModel)
     /// Releases platform-owned caches under memory pressure.
     func relievePlatformMemoryPressure(_ level: MemoryPressureLevel)
+    /// Takes away the window's Peeks over tab `tabID`, whose page went.
+    func releasePeeks(over tabID: UUID)
+    /// Lets go of the Peeks' pages no longer asked for.
+    func retainPeekPages(for requests: [BrowserPeekRequest])
 
     /// A lease on a page the core opens in `space` for a transient request,
     /// on `opener`'s engine when another page opened it.
@@ -94,6 +98,7 @@ extension BrowserPageOwner {
         _ = host.closeDurablePage(
             BrowserTabRuntimeAssignment(tabID: putAway.tabID, spaceID: space.id, profileID: space.profileID),
             discardState: !putAway.keepsState)
+        releasePeeks(over: putAway.tabID)
     }
 
     /// Hosts each page an engine opened by itself that the core adopted for a
@@ -285,9 +290,13 @@ extension BrowserPageOwner {
         host.unloadPage(for: tabID)
     }
 
+    /// Unloads the tab's page while the Space and profile `assignment` names
+    /// own it, and the window's Peeks over the tab with it.
     @discardableResult
     func unloadPage(for tabID: UUID, matching assignment: BrowserSpaceRuntimeAssignment) -> Bool {
-        host.unloadPage(for: tabID, matching: assignment)
+        guard host.unloadPage(for: tabID, matching: assignment) else { return false }
+        releasePeeks(over: tabID)
+        return true
     }
 
     /// Releases a Space's resident pages without archiving them. Normal Space
@@ -297,6 +306,8 @@ extension BrowserPageOwner {
     }
 
     func relievePlatformMemoryPressure(_ level: MemoryPressureLevel) {}
+
+    func releasePeeks(over tabID: UUID) {}
 
     /// Releases what memory pressure takes back that the core does not
     /// decide; see `BrowserPageHost.relieveMemoryPressure`.
