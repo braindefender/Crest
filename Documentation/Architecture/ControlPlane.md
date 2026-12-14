@@ -303,7 +303,12 @@ own additive `device_*` tables beside it, which older builds ignore.
 
 Every accepted revision is saved behind on the core's storage worker, newest
 first, skipping parts whose bytes did not change, so editing continues while
-an older revision is written. Commits whose effects outside the core depend on
+an older revision is written. A part is written whole however little of it
+changed, so how long a revision may wait for a later one depends on what it
+holds (`Durability`): half a second for what a person does and for a page that
+loads, and ten for what a page reports about the document it already shows,
+such as a new title or a move within it. The first revision that waits less
+takes the others along. Commits whose effects outside the core depend on
 the file save before they return: sync commits with their journal, Space
 deletion, imports, batches, cross-Space moves and workspace transfers. The core
 publishes `Saved(revision)` and `StorageFailed(reason)`; the `PendingSave`

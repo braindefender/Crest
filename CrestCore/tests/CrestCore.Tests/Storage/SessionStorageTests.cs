@@ -182,6 +182,51 @@ public sealed unsafe partial class BrowserContractsTests {
         Assert.Equal("Kept", stored["spaces"]![0]!["tabs"]![0]!["customTitle"]!.GetValue<string>());
     }
 
+    /// A page that moves within its document, or retitles it, as often as it
+    /// likes must not have the session written each time, and nothing a person
+    /// does may wait behind it.
+    [Fact]
+    public void APageReportWaitsToBeSavedAndAnEditOrALoadTakesItAlong() {
+        using var directory = new StorageDirectory();
+        var document = SavedSession().Document["session"]!.AsObject();
+        using var app = new CrestApp(new AppConfiguration(directory.Path, DevicePlatform.Desktop));
+        app.Send(Adoption(document));
+        var workspace = TestWorkspaces.OpenStored(app).Workspace;
+        var (window, page) = (Guid.NewGuid(), Guid.NewGuid());
+        var space = document["spaces"]![0]!;
+        var engine = RecordedIntents.PageEngine(app);
+        app.Send(new OpenWindow(window, workspace, Saved: false, null, null, [], RestoresTabs: true));
+        app.Send(new OpenPage(page, workspace, SpaceId(space), TabId(space, 0), window));
+        app.Report(engine, new PageCreated(page));
+        Browse(app, engine, page, "https://feed.example/", "Feed");
+        Assert.True(IsStored("Feed"));
+
+        Move(app, engine, page, "https://feed.example/post", "First post");
+        app.Report(engine, new PageStateChanged(page, PageSnapshot.Blank with { Url = "https://feed.example/post", Title = "Renamed post" }));
+        Thread.Sleep(3 * Durability.WriteBehind.Delay);
+        Assert.Equal(("https://feed.example/post", "Renamed post"), (FirstTab(app.Workspace(workspace)).Url, FirstTab(app.Workspace(workspace)).Title));
+        Assert.False(HoldsTitle("First post") || HoldsTitle("Renamed post"));
+
+        // The person's edit saves as soon as it would alone.
+        app.Send(Renaming(workspace, document, "Mine"));
+        Assert.True(IsStored("Renamed post"));
+
+        // So does the next document the page loads.
+        Move(app, engine, page, "https://feed.example/other", "Second post");
+        Browse(app, engine, page, "https://news.example/", "News");
+        Assert.True(IsStored("News"));
+
+        bool HoldsTitle(string title) =>
+            StoredCore(StoredParts(directory.File))["spaces"]![0]!["tabs"]![0]!["title"]!.GetValue<string>() == title;
+
+        // Well within the time a page report alone may wait.
+        bool IsStored(string title) {
+            var asked = System.Diagnostics.Stopwatch.StartNew();
+            while (!HoldsTitle(title) && asked.Elapsed < Durability.Deferred.Delay / 2) Thread.Sleep(20);
+            return HoldsTitle(title);
+        }
+    }
+
     [Fact]
     public void AnEditWritesOnlyThePartsItChanged() {
         using var directory = new StorageDirectory();

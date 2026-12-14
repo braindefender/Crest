@@ -9,9 +9,9 @@ namespace CrestCore.Application;
 /// used, so a rollback build still reads it.
 ///
 /// One connection writes the file, one writer at a time. Accepted revisions
-/// are saved behind by one worker thread, which gathers them for a moment,
-/// always writes the newest one and never an older revision over a newer
-/// one. Durable saves write on the caller's thread before the revision is
+/// are saved behind by one worker thread, which gathers them for as long as
+/// the most urgent of them may wait (see `Durability`), always writes the
+/// newest one and never an older revision over a newer one. Durable saves write on the caller's thread before the revision is
 /// published. A journal is always written in one transaction with the newest
 /// accepted session, so the journal is never ahead of the session on disk.
 /// Parts whose bytes did not change are not rewritten.
@@ -63,11 +63,6 @@ internal sealed partial class SessionStorage : IDisposable {
     /// The rollback journal SQLite keeps beside a checkpoint copy while it writes.
     private const string RollbackJournalSuffix = "-journal";
     private const int StorageVersion = 1;
-    /// How long the worker gathers revisions after the first unwritten one
-    /// before saving the newest. A page load reports its address, title and
-    /// icon in quick succession, and each would otherwise encode and commit
-    /// the whole session on its own.
-    private static readonly TimeSpan SaveBehindDelay = TimeSpan.FromMilliseconds(500);
     private const UnixFileMode OwnerOnly = UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute;
 
     #endregion
@@ -101,10 +96,11 @@ internal sealed partial class SessionStorage : IDisposable {
     private ulong handedRevision, writtenRevision;
     /// The newest file revision handed out, and the newest one `Saved` named.
     private ulong fileRevision, savedRevision;
-    private bool pendingIsNew, stopping, closed;
-    /// Whether a caller waits for what is unwritten, so the worker saves it
-    /// without gathering later revisions first.
-    private bool expedited;
+    /// When the worker next writes everything unwritten, in the milliseconds
+    /// `Environment.TickCount64` counts, or null while nothing asks it to: a
+    /// write that failed leaves what it took for the next one.
+    private long? due;
+    private bool stopping, closed;
 
     public string Directory { get; }
 
@@ -283,16 +279,16 @@ internal sealed partial class SessionStorage : IDisposable {
     #region Actions - Saving
 
     /// Hands the worker a published revision to save behind, at the next file
-    /// revision. A revision no newer than one already handed or saved durably
-    /// is ignored.
-    public void Enqueue(SessionState session, ulong revision) {
+    /// revision, within the time `durability` leaves it. A revision no newer
+    /// than one already handed or saved durably is ignored.
+    public void Enqueue(SessionState session, ulong revision, Durability durability) {
         ArgumentNullException.ThrowIfNull(session);
+        ArgumentNullException.ThrowIfNull(durability);
         lock (queue) {
             if (stopping || revision <= handedRevision) return;
             handedRevision = revision;
             pending = Unwritten<(SessionState, ulong)>.Replacing(pending, (session, revision), ++fileRevision);
-            pendingIsNew = true;
-            Monitor.Pulse(queue);
+            WriteWithin(durability.Delay);
         }
     }
 
@@ -348,8 +344,7 @@ internal sealed partial class SessionStorage : IDisposable {
         lock (queue) {
             if (stopping) return;
             pendingDevice = Unwritten<DeviceRecords>.Replacing(pendingDevice, records, ++fileRevision);
-            pendingIsNew = true;
-            Monitor.Pulse(queue);
+            WriteWithin(Durability.WriteBehind.Delay);
         }
     }
 
@@ -404,21 +399,43 @@ internal sealed partial class SessionStorage : IDisposable {
     public void Expedite() {
         lock (queue) {
             if (pending is null && pendingDevice is null) return;
-            pendingIsNew = true;
-            expedited = true;
-            Monitor.Pulse(queue);
+            WriteWithin(TimeSpan.Zero);
         }
+    }
+
+    /// Has the worker write everything unwritten within `delay`, or sooner when
+    /// it already must. The caller holds the queue lock.
+    private void WriteWithin(TimeSpan delay) {
+        long latest = Environment.TickCount64 + (long)delay.TotalMilliseconds;
+        if (due <= latest) return;
+        due = latest;
+        Monitor.Pulse(queue);
+    }
+
+    /// Waits until everything unwritten must be written, and takes the request
+    /// to write it. Answers false once the file is closing, which writes what
+    /// is left itself. The caller holds the queue lock, which waiting releases.
+    private bool AwaitDue() {
+        while (!stopping) {
+            if (due is not { } latest) {
+                Monitor.Wait(queue);
+                continue;
+            }
+            long remaining = latest - Environment.TickCount64;
+            if (remaining > 0) {
+                Monitor.Wait(queue, TimeSpan.FromMilliseconds(remaining));
+                continue;
+            }
+            due = null;
+            return true;
+        }
+        return false;
     }
 
     private void Run() {
         while (true) {
             lock (queue) {
-                while (!pendingIsNew && !stopping) Monitor.Wait(queue);
-                if (!pendingIsNew) return;
-                var waited = System.Diagnostics.Stopwatch.StartNew();
-                while (!stopping && !expedited && SaveBehindDelay - waited.Elapsed is { Ticks: > 0 } remaining) Monitor.Wait(queue, remaining);
-                pendingIsNew = false;
-                expedited = false;
+                if (!AwaitDue()) return;
             }
             Announce(WriteBehindBatch());
         }
@@ -492,9 +509,11 @@ internal sealed partial class SessionStorage : IDisposable {
     }
 
     /// `Saved` for the newest file revision up to which everything is on
-    /// disk, when `Saved` has not named it yet. The caller holds the queue lock.
+    /// disk, when `Saved` has not named it yet. The worker has nothing left to
+    /// write once that is all of it. The caller holds the queue lock.
     private Saved? Advance() {
         var through = WrittenThrough;
+        if (through == fileRevision) due = null;
         if (through <= savedRevision) return null;
         savedRevision = through;
         return new Saved(checked((long)through));
