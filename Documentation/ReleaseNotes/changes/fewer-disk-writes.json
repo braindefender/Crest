@@ -10,6 +10,12 @@
       "category": "improved",
       "platforms": ["mac"],
       "message": "Crest saves your tabs and history as your Mac goes to sleep."
+    },
+    {
+      "id": "icloud-upload-disk-writes",
+      "category": "improved",
+      "platforms": ["mac", "ios"],
+      "message": "Crest writes less to disk when syncing changes to iCloud."
     }
   ]
 }
