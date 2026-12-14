@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {
+      "id": "reader-feed-responsiveness",
+      "category": "fixed",
+      "message": "Long feeds are less likely to pause while Crest checks whether Reader is available."
+    }
+  ]
+}
