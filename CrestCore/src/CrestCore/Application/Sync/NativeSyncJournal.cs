@@ -354,13 +354,15 @@ public sealed class NativeSyncJournal {
             }
             var (last, other) = (new SyncJournalRecord(local), new SyncJournalRecord(remote));
             bool awaits = cleanups.AwaitsArchive(other);
+            bool cleanup = cleanups.ConfirmsCleanup(other);
             if (last is { IsTombstone: true, BeforeDeletion: { } cleaned } && last.KindName == SyncRecordKind.Tab.Name) {
-                // What another device did with a tab this one cleaned up stays
-                // with it. If the other deleted it too, that settles it, unless
-                // it was a cleanup the Space overrules, weighed as any other.
+                // Keep edits with the tab. A confirmed cleanup may still be
+                // overruled by the Space, but a person's close settles it.
                 if (!other.IsTombstone) last = new(last.Keeping(new(NativeSyncEvaluator.Resolve(cleaned.Json, remote)), last.KeptAt ?? now));
-                else if (!awaits && other.Version.DeviceId != device)
-                    last = cleanups.Overrules(other, cleaned, device, now) ? cleaned : new(last.KeepingNone());
+                else if (!awaits && other.Version.DeviceId != device) {
+                    if (cleanups.Overrules(other, cleaned, device, now)) last = cleaned;
+                    else if (!cleanup) last = new(last.KeepingNone());
+                }
                 local = last.Json;
             }
             var resolved = cleanups.KeptOpen(local, remote, device)
@@ -377,7 +379,10 @@ public sealed class NativeSyncJournal {
                 string archive = SyncRecordKind.Archive.RecordName(last.Id);
                 if (awaits && draft.Records.TryGetValue(archive, out var gone)) draft.Records[archive] = new SyncJournalRecord(gone).Outliving();
             } else if (!NativeSyncEvaluator.Equivalent(resolved, remote)) draft.Pending.Add(name);
-            if (awaits && (last.BeforeDeletion ?? (last.IsTombstone ? null : last)) is { } kept)
+            // The Space can arrive after both halves of a cleanup. Keep the
+            // tab as we would for a cleanup made here, even across a replay.
+            if ((awaits || (cleanup && new SyncJournalRecord(resolved).IsTombstone))
+                && (last.BeforeDeletion ?? (last.IsTombstone ? null : last)) is { } kept && kept.SpaceId == other.SpaceId)
                 draft.Records[name] = new SyncJournalRecord(draft.Records[name]).Keeping(kept, last.KeptAt ?? now);
         }
         var spaces = arrived.Values.Select(record => new SyncJournalRecord(record))

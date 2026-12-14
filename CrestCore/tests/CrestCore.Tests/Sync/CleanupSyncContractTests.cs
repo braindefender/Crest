@@ -269,6 +269,36 @@ public sealed partial class BrowserContractsTests {
         Assert.Contains(Name(SyncRecordKind.Tab, used), device.Journal.Pending);
     }
 
+    /// A third device accepts a cleanup before it hears of the choice that
+    /// should have kept the tab. Neither of the other devices is online to
+    /// correct the cleanup, and the cloud can repeat the records on relaunch.
+    [Theory]
+    [MemberData(nameof(CleanupArrivals))]
+    public void AReceivedCleanupIsTakenBackWhenTheSpaceArrivesLast(string arrival, string reason) {
+        var (space, idle, away) = (Fixed(1_710), Fixed(1_711), Fixed(1_712));
+        var (closed, deleted) = (Fixed(1_715), Fixed(1_716));
+        var stale = CleanupSession(space, CurrentTabCleanup.After12Hours, HoursAgo(24 * 5), idle, closed, deleted);
+        using var device = new SyncingDevice(stale, CloudHolding(stale, 1_713)(1_714));
+        var chosen = ChosenSpace(device, space, CurrentTabCleanup.Never, HoursAgo(24), 3_000);
+        var tab = TabValue(TabOf(idle, activated: HoursAgo(24 * 5)), space);
+        var swept = HoursAgo(1);
+
+        MergeCleanup(device, tab, swept, away, arrival, reason);
+        device.Merge(SavedRecord(SyncRecordKind.Archive, ArchivedOf(TabValue(TabOf(closed), space), swept), 2_001, away),
+            TombstoneRecord(SyncRecordKind.Tab, closed, space, 2_002, away, SyncDeletionReason.Superseded, swept),
+            TombstoneRecord(SyncRecordKind.Tab, deleted, space, 2_003, away, SyncDeletionReason.ExplicitDelete, swept));
+        AssertArchived(device, space, idle);
+        device.MarkUploaded();
+        using var returning = new SyncingDevice(device.Session, device.Journal);
+        MergeCleanup(returning, tab.DeepClone().AsObject(), swept, away, "together", reason);
+        returning.Merge(chosen);
+
+        AssertOpen(returning, space, idle);
+        AssertArchived(returning, space, closed);
+        AssertArchived(returning, space, deleted);
+        Assert.Contains(Name(SyncRecordKind.Tab, idle), returning.Journal.Pending);
+    }
+
     /// The person closed on another device a tab this one had taken back out of
     /// the archive. It closes here too, also when its deletion arrives first.
     [Fact]
