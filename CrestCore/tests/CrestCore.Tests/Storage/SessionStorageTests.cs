@@ -222,6 +222,10 @@ public sealed unsafe partial class BrowserContractsTests {
         app.SettleSync();
         Assert.True(IsStored("More news"));
 
+        // The page reports on until the process stops, so what it says next waits no longer than an edit.
+        Move(app, engine, page, "https://news.example/last", "Last news");
+        Assert.True(IsStored("Last news"));
+
         bool HoldsTitle(string title) =>
             StoredCore(StoredParts(directory.File))["spaces"]![0]!["tabs"]![0]!["title"]!.GetValue<string>() == title;
 
@@ -362,40 +366,46 @@ public sealed unsafe partial class BrowserContractsTests {
     /// The journal that takes the cloud's word for an upload waits for a later
     /// save, which must never leave one behind where the app may end.
     [Fact]
-    public void AConfirmedUploadWaitsUntilAFlushARetryOrAQuitWritesIt() {
+    public void AConfirmedUploadWaitsUntilAQuitAFlushOrARetryWritesIt() {
         using var directory = new StorageDirectory();
-        byte[] settled;
+        IReadOnlyList<UploadedRecord> uploads;
         using (var stored = StoredSyncing(directory, SavedSession().Document)) {
-            var app = stored.App;
-            var uploads = Uploads(app);
-            Assert.True(uploads.Count > 2);
+            uploads = Uploads(stored.App);
+            Assert.True(uploads.Count > 3);
 
             // It waits, though everything else the file was handed is saved.
-            app.Send(new AcknowledgeUploads([uploads[0]]));
-            Thread.Sleep(2 * Durability.WriteBehind.Delay);
-            Assert.Equal(uploads.Count - 1, app.Query(new PendingUploads()).Records.Count);
+            stored.App.Send(new AcknowledgeUploads([uploads[0]]));
+            Thread.Sleep(3 * Durability.WriteBehind.Delay);
+            Assert.Equal(uploads.Count - 1, stored.App.Query(new PendingUploads()).Records.Count);
             Assert.Equal(uploads.Count, StoredPending());
-
-            // A flush waits for it.
-            Flush(app);
-            Assert.Equal(uploads.Count - 1, StoredPending());
-            Assert.Null(app.Query(new PendingSave()).Revision);
-
-            // A failed one leaves it for the next, and tells the caller that waits.
-            app.Send(new AcknowledgeUploads([uploads[1]]));
-            RefuseWrites(directory.File, "journal");
-            Assert.NotNull(app.Query(new PendingSave()).Revision);
-            Assert.Contains(DrainUntil(app, changes => changes.OfType<StorageFailed>().Any()), change => change is StorageFailed);
-            AcceptWrites(directory.File);
-            Flush(app);
-            Assert.Equal(uploads.Count - 2, StoredPending());
-
-            app.Send(new AcknowledgeUploads([uploads[2]]));
-            settled = stored.Sync.Snapshot.Read();
-            Assert.NotEqual(settled, StoredParts(directory.File)["journal"]);
         }
-        // Quitting writes what still waits.
-        Assert.Equal(settled, StoredParts(directory.File)["journal"]);
+        // Quitting writes it.
+        Assert.Equal(uploads.Count - 1, StoredPending());
+
+        using var app = new CrestApp(new AppConfiguration(directory.Path, DevicePlatform.Desktop));
+        _ = TestWorkspaces.OpenStored(app);
+        app.StoredSync!.Flush();
+
+        // A flush waits for it.
+        app.Send(new AcknowledgeUploads([uploads[1]]));
+        Flush(app);
+        Assert.Equal(uploads.Count - 2, StoredPending());
+        Assert.Null(app.Query(new PendingSave()).Revision);
+
+        // A failed one leaves it for the next, and tells the caller that waits.
+        RefuseWrites(directory.File, "journal");
+        app.Send(new AcknowledgeUploads([uploads[2]]));
+        Assert.NotNull(app.Query(new PendingSave()).Revision);
+        Assert.Contains(DrainUntil(app, changes => changes.OfType<StorageFailed>().Any()), change => change is StorageFailed);
+        AcceptWrites(directory.File);
+        Flush(app);
+        Assert.Equal(uploads.Count - 3, StoredPending());
+
+        // One that comes after a flush, while the app may be about to stop, is saved without another.
+        app.Send(new AcknowledgeUploads([uploads[3]]));
+        var asked = System.Diagnostics.Stopwatch.StartNew();
+        while (StoredPending() > uploads.Count - 4 && asked.Elapsed < Durability.Deferred.Delay) Thread.Sleep(20);
+        Assert.Equal(uploads.Count - 4, StoredPending());
 
         int StoredPending() => JsonNode.Parse(StoredParts(directory.File)["journal"])!["pendingRecordIDs"]!.AsArray().Count;
     }

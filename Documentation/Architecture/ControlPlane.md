@@ -317,6 +317,8 @@ that loses it only uploads the same versions once more. The core
 publishes `Saved(revision)` and `StorageFailed(reason)`; the `PendingSave`
 query names the newest revision not yet on disk and has it written at once.
 Quitting and backgrounding wait for it, and the Mac asks as it goes to sleep.
+What pages report and the cloud confirms in the ten seconds after is saved within
+half a second, since the app may stop at any moment.
 Private, temporary and borrowed workspaces stay in memory.
 
 An unreadable file opens native recovery UI before browser services or sync

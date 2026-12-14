@@ -116,6 +116,10 @@ internal sealed partial class SessionStorage : IDisposable {
     /// `Environment.TickCount64` counts, or null while nothing asks it to: a
     /// write that failed leaves what it took for the next one.
     private long? due;
+    /// Until when the process may stop at any moment, in the same milliseconds:
+    /// a caller asked for what is unwritten, as it does before a quit, sleep or
+    /// the background, and pages go on reporting until then.
+    private long mayStopUntil;
     private bool stopping, closed;
 
     public string Directory { get; }
@@ -306,7 +310,7 @@ internal sealed partial class SessionStorage : IDisposable {
             if (stopping || revision <= handedRevision) return;
             handedRevision = revision;
             pending = Unwritten<(SessionState, ulong)>.Replacing(pending, (session, revision), ++fileRevision);
-            WriteWithin(durability.Delay);
+            WriteWithin(Wait(durability));
         }
     }
 
@@ -352,7 +356,8 @@ internal sealed partial class SessionStorage : IDisposable {
         ArgumentNullException.ThrowIfNull(journal);
         lock (queue) {
             if (stopping) return;
-            confirmed = (journal, confirmed?.Latest ?? Environment.TickCount64 + (long)Durability.Eventual.Delay.TotalMilliseconds);
+            long latest = Environment.TickCount64 + (long)Wait(Durability.Eventual).TotalMilliseconds;
+            confirmed = (journal, Math.Min(confirmed?.Latest ?? latest, latest));
             Monitor.Pulse(queue);
         }
     }
@@ -436,9 +441,11 @@ internal sealed partial class SessionStorage : IDisposable {
 
     /// Has the worker save what is unsaved now instead of after its delay, and
     /// leaves a journal that waits with the cloud's word waiting, for a caller
-    /// about to stage a newer one.
+    /// about to stage a newer one. What follows waits no longer than a person's
+    /// edit for a while, since the process may be about to stop.
     public void WriteNow() {
         lock (queue) {
+            mayStopUntil = Environment.TickCount64 + (long)Durability.Deferred.Delay.TotalMilliseconds;
             if (pending is null && pendingDevice is null && pendingJournal is null) return;
             WriteWithin(TimeSpan.Zero);
         }
@@ -452,6 +459,11 @@ internal sealed partial class SessionStorage : IDisposable {
         pendingJournal = Unwritten<NativeSyncJournal>.Replacing(pendingJournal, held.Journal, ++fileRevision);
         confirmed = null;
     }
+
+    /// How long the worker may leave what must be on disk by `durability`
+    /// unwritten. The caller holds the queue lock.
+    private TimeSpan Wait(Durability durability) =>
+        Environment.TickCount64 < mayStopUntil && durability.Delay > Durability.WriteBehind.Delay ? Durability.WriteBehind.Delay : durability.Delay;
 
     /// Has the worker write everything unwritten within `delay`, or sooner when
     /// it already must. The caller holds the queue lock.
