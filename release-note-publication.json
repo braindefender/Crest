@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "channels": {
     "stable": "meet-pip-stays-open-after-peek",
-    "development": "peek-releases-with-source-tab",
+    "development": "ios-tab-drag-after-folder-preview",
     "nightly": "library-search-prompt-ellipsis"
   }
 }
