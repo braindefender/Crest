@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "channels": {
     "stable": "meet-pip-stays-open-after-peek",
-    "development": "mac-peek-survives-other-windows",
+    "development": "sync-recovered-tab-rename",
     "nightly": "library-search-prompt-ellipsis"
   }
 }

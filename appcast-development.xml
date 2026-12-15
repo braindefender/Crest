@@ -6,29 +6,42 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Crest</title>
         <item>
-            <title>0.12.94</title>
-            <pubDate>Tue, 15 Dec 2026 00:09:42 +0000</pubDate>
+            <title>0.12.95</title>
+            <pubDate>Tue, 15 Dec 2026 01:37:09 +0000</pubDate>
             <link>https://crestbrowser.com/</link>
             <sparkle:channel>development</sparkle:channel>
-            <sparkle:version>1950</sparkle:version>
-            <sparkle:shortVersionString>0.12.94</sparkle:shortVersionString>
+            <sparkle:version>1951</sparkle:version>
+            <sparkle:shortVersionString>0.12.95</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <description sparkle:format="markdown"><![CDATA[## Highlights
 
+### Improved
+
+- Crest writes much less to your disk while pages change their title or address, as feeds do when you open posts.
+- Crest saves your tabs and history as your Mac goes to sleep.
+- Crest writes less to disk when syncing changes to iCloud.
+
 ### Fixed
 
-- Unloading a tab on the Mac also closes its Peek, and asks first if you’ve typed something there.
-- A Peek no longer goes blank when you open another window, or open or close a Peek there.
+- Chromium pages now ask before opening another app and respect the choices you saved for each site in a Space.
+- Unloading a saved or pinned tab keeps its page open in other windows still showing it and leaves Peeks in other Spaces alone.
+- Choosing Stay on Page when unloading several tabs keeps those tabs selected.
+- Long feeds are less likely to pause while Crest checks whether Reader is available.
+- Pages with thousands of empty ad slots stay responsive while Ad Blocking hides them.
+- Ad Blocking shows content that loads later inside nested ad slots.
+- Tabs archived by another device now reopen if your Space’s setting to keep them arrives later during sync.
+- Restored tabs stay open when another device syncs the same Archive entry again.
+- A tab reopened after cleanup because you used it on another device keeps your custom name.
 
 ---
 
 Development builds contain the newest changes and may be less reliable than stable releases.
 
-[Release notes](https://crestbrowser.com/releases/mac/development/0.12.94/) · [View all changes](https://github.com/crest-browser/Crest/compare/c851d6425f35f710baccf2ea5d6aac564a86b3c1...92fd9914714112087e6a164a6a9be46eb0f886e0) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/development-0.12.94-2026-12-14-1950-r950.1/Installer-Crest-0.12.94-development-2026-12-14-92fd991.dmg)
+[Release notes](https://crestbrowser.com/releases/mac/development/0.12.95/) · [View all changes](https://github.com/crest-browser/Crest/compare/92fd9914714112087e6a164a6a9be46eb0f886e0...82e3c8bb3fc83a7c1f2a1b9186df6710399b8b88) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/development-0.12.95-2026-12-15-1951-r951.1/Installer-Crest-0.12.95-development-2026-12-15-82e3c8b.dmg)
 
 [Browse Development releases](https://github.com/crest-browser/Crest/releases?q=prerelease%3Atrue+%22Development+builds%22)
 ]]></description>
-            <enclosure url="https://github.com/crest-browser/Crest/releases/download/development-0.12.94-2026-12-14-1950-r950.1/Installer-Crest-0.12.94-development-2026-12-14-92fd991.dmg" length="429393910" type="application/octet-stream" sparkle:edSignature="ISZN+g/15LJ4GEl7Xlj6DocGQ3uDT7qFQO3fnMWVt+XS7a/ca6ufCpExl/3iacWr+v0uks401RgnZP/ttDn9Cg=="/>
+            <enclosure url="https://github.com/crest-browser/Crest/releases/download/development-0.12.95-2026-12-15-1951-r951.1/Installer-Crest-0.12.95-development-2026-12-15-82e3c8b.dmg" length="429426678" type="application/octet-stream" sparkle:edSignature="K1ymN1fCHp2Te/KZB6odbXD7nSkgyKG2kTpjdFKRj6HS/YBqsNR0bYcShmJsDZn/bmruniO0uKTMzjvmFt+eDw=="/>
         </item>
         <item>
             <title>0.10.138</title>
@@ -90,6 +103,6 @@ Development builds contain the newest changes and may be less reliable than stab
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: 7M2wMMwxHNwQkcM4y1D50c1+n1U86t2D2CttH7GhkgmJgegaKHUZ8h/KhNK14pX+PXNb8pw0wXmciBQFVXRJCQ==
-length: 6916
+edSignature: 0JBFoY/mhFLLpEe//54Vk5iQJMwrFQZo2Kz8yROBI3qj4bgV+AogGTKj4m0Ey4pKRU5TSYPdh6ICDjwqGUajAA==
+length: 7823
 -->
