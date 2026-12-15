@@ -6,6 +6,46 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Crest</title>
         <item>
+            <title>0.12.96</title>
+            <pubDate>Tue, 15 Dec 2026 05:34:34 +0000</pubDate>
+            <link>https://crestbrowser.com/</link>
+            <sparkle:channel>nightly</sparkle:channel>
+            <sparkle:version>1954</sparkle:version>
+            <sparkle:shortVersionString>0.12.96</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## Highlights
+
+Showing the 12 most recent highlights from 22 user-facing changes.
+
+### Improved
+
+- Crest writes much less to your disk while pages change their title or address, as feeds do when you open posts.
+- Crest saves your tabs and history as your Mac goes to sleep.
+- Crest writes less to disk when syncing changes to iCloud.
+
+### Fixed
+
+- Chromium pages now ask before opening another app and respect the choices you saved for each site in a Space.
+- Unloading a saved or pinned tab keeps its page open in other windows still showing it and leaves Peeks in other Spaces alone.
+- Choosing Stay on Page when unloading several tabs keeps those tabs selected.
+- Long feeds are less likely to pause while Crest checks whether Reader is available.
+- Pages with thousands of empty ad slots stay responsive while Ad Blocking hides them.
+- Ad Blocking shows content that loads later inside nested ad slots.
+- Tabs archived by another device now reopen if your Space’s setting to keep them arrives later during sync.
+- Restored tabs stay open when another device syncs the same Archive entry again.
+- A tab reopened after cleanup because you used it on another device keeps your custom name.
+
+---
+
+Nightly builds contain the newest changes and may be less reliable than stable releases.
+
+[Release notes](https://crestbrowser.com/releases/mac/nightly/0.12.96/) · [View all changes](https://github.com/crest-browser/Crest/compare/c7b0a78fc9619e44ec67dd42b03ce4a502a92094...cdf9c4bd4d043295be0e61792f09b287833494a7) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/nightly-0.12.96-2026-12-15-1954-r953.1/Installer-Crest-0.12.96-nightly-2026-12-15-cdf9c4b.dmg)
+
+[Browse Nightly releases](https://github.com/crest-browser/Crest/releases?q=prerelease%3Atrue+%22Nightly+builds%22)
+]]></description>
+            <enclosure url="https://github.com/crest-browser/Crest/releases/download/nightly-0.12.96-2026-12-15-1954-r953.1/Installer-Crest-0.12.96-nightly-2026-12-15-cdf9c4b.dmg" length="429474797" type="application/octet-stream" sparkle:edSignature="LrjD1AK+LsKWN2riiZ4ebCrd+GTn7ZUx+VoxHi+TQutqbGKJsPoJ1mNZ/Rjfyjs9WMIN7JlYcVx2uM5sS7+aBw=="/>
+        </item>
+        <item>
             <title>0.12.82</title>
             <pubDate>Mon, 14 Dec 2026 00:08:02 +0000</pubDate>
             <link>https://crestbrowser.com/</link>
@@ -668,6 +708,6 @@ Nightly builds contain the newest changes and may be less reliable than stable r
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: C7pcx7JnnWs+KGuQc6FBbZSw/lG8CUKEy/byTog1AV5TIcLlBgsO7gnZbMPS32zjuj1vhqhXYjkShwAjyiNfCA==
-length: 64117
+edSignature: oElVHAyHKIsmYer4RqvcR7zIt0mZwJnS5KL1t6gG/pB8JRPY1OE+XNixMzbGt4ZVpF7C3kvjpogbAP8sREx3Bg==
+length: 66793
 -->

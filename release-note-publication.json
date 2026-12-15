@@ -3,6 +3,6 @@
   "channels": {
     "stable": "meet-pip-stays-open-after-peek",
     "development": "mise-toolchain-and-generated-contracts",
-    "nightly": "library-search-prompt-ellipsis"
+    "nightly": "mise-toolchain-and-generated-contracts"
   }
 }
