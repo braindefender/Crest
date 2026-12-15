@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "channels": {
     "stable": "meet-pip-stays-open-after-peek",
-    "development": "sync-recovered-tab-rename",
+    "development": "mise-toolchain-and-generated-contracts",
     "nightly": "library-search-prompt-ellipsis"
   }
 }
