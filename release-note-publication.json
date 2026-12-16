@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "channels": {
     "stable": "meet-pip-stays-open-after-peek",
-    "development": "peek-size-and-open-in",
+    "development": "desktop-rounded-swipe-capture-hints",
     "nightly": "peek-size-and-open-in"
   }
 }
