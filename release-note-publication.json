@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "channels": {
     "stable": "meet-pip-stays-open-after-peek",
-    "development": "mise-toolchain-and-generated-contracts",
+    "development": "typed-www-address",
     "nightly": "mise-toolchain-and-generated-contracts"
   }
 }
