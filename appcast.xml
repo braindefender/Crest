@@ -6,6 +6,35 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Crest</title>
         <item>
+            <title>0.12.99</title>
+            <pubDate>Wed, 16 Dec 2026 19:16:14 +0000</pubDate>
+            <link>https://crestbrowser.com/</link>
+            <sparkle:channel>nightly</sparkle:channel>
+            <sparkle:version>1959</sparkle:version>
+            <sparkle:shortVersionString>0.12.99</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## Highlights
+
+### Improved
+
+- The sidebar shows more of each tab title until you hover over the tab to reveal its controls.
+
+### Fixed
+
+- Swiping between Spaces in the sidebar works again when the swipe starts slowly. Thanks to HC Bille (@hcbille).
+- Peek now uses the size you choose, and the entire Open In button works at smaller sizes.
+
+---
+
+Nightly builds contain the newest changes and may be less reliable than stable releases.
+
+[Release notes](https://crestbrowser.com/releases/mac/nightly/0.12.99/) · [View all changes](https://github.com/crest-browser/Crest/compare/8c10bdeedb8ae11a755d87e339bf1a3edb462ead...e92794802cdaf5376b42903e7b57f73512dd578f) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/nightly-0.12.99-2026-12-16-1959-r958.1/Installer-Crest-0.12.99-nightly-2026-12-16-e927948.dmg)
+
+[Browse Nightly releases](https://github.com/crest-browser/Crest/releases?q=prerelease%3Atrue+%22Nightly+builds%22)
+]]></description>
+            <enclosure url="https://github.com/crest-browser/Crest/releases/download/nightly-0.12.99-2026-12-16-1959-r958.1/Installer-Crest-0.12.99-nightly-2026-12-16-e927948.dmg" length="429653998" type="application/octet-stream" sparkle:edSignature="yGDrPCQb1n+mddfCpY791SC7HZcv+GrMTfjc6flKpTQ73ks39FIHNhNHfETWdhvngyi8jqdgPvdj9PBeAll0AQ=="/>
+        </item>
+        <item>
             <title>0.12.97</title>
             <pubDate>Wed, 16 Dec 2026 04:06:16 +0000</pubDate>
             <link>https://crestbrowser.com/</link>
@@ -751,6 +780,6 @@ Nightly builds contain the newest changes and may be less reliable than stable r
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: g1g2D9VkwHPc5OK/b9vwRQ/7xZN2tcsxkUaWjdpTEbQSqCROrAWLX/qyNoAjAKegh85+rGoDj94djcMY7qJSAA==
-length: 69603
+edSignature: mT1vBQWoS6zskgQhiz6QGzb3syHnxHpsaChTg2fYzNcEr8xpfSWlQ4N033Rqu0daA4w/EAHgEmVzFErnIWQpAg==
+length: 71427
 -->
