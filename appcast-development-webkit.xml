@@ -6,47 +6,28 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Crest</title>
         <item>
-            <title>0.12.97</title>
-            <pubDate>Wed, 16 Dec 2026 03:28:43 +0000</pubDate>
+            <title>0.12.98</title>
+            <pubDate>Wed, 16 Dec 2026 16:04:31 +0000</pubDate>
             <link>https://crestbrowser.com/</link>
             <sparkle:channel>development</sparkle:channel>
-            <sparkle:version>1955</sparkle:version>
-            <sparkle:shortVersionString>0.12.97</sparkle:shortVersionString>
+            <sparkle:version>1957</sparkle:version>
+            <sparkle:shortVersionString>0.12.98</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <description sparkle:format="markdown"><![CDATA[## Highlights
 
-Showing the 12 most recent highlights from 13 user-facing changes.
-
-### New
-
-- Right-click or press and hold a tab in Archive to restore all the tabs that the same sync closed in that Space.
-
-### Improved
-
-- Typing in the command palette is faster in Spaces with many archived tabs.
-- Crest writes less data to disk when updating recent page titles in a large browsing history.
-
 ### Fixed
 
-- With the address bar on Top, Developer Mode uses one editable address field per page.
-- Extensions can once again ask to open app links from the current tab, with separate permissions for each Space.
-- Resizing the sidebar no longer leaves pages and the bar above them blurry. Thanks to Luke Sweigart (@lsweigart12).
-- The sidebar keeps the selected tab in view when you use Next Tab or Previous Tab.
-- Long feeds of short posts with links, formatting or accented text are less likely to freeze as they load.
-- Sign-in links opened in a new tab or Peek keep the original page’s session even when the destination site uses a different engine by default.
-- A slight vertical movement at the start of a trackpad swipe no longer blocks switching Spaces in the sidebar.
-- Tab titles, icons and controls stay in place as the sidebar highlight moves between tabs.
-- The address bar keeps www. in addresses you type or paste.
+- Swiping between Spaces in the sidebar works again when the swipe starts slowly. Thanks to HC Bille (@hcbille).
 
 ---
 
 Development builds contain the newest changes and may be less reliable than stable releases.
 
-[Release notes](https://crestbrowser.com/releases/mac/development/0.12.97/) · [View all changes](https://github.com/crest-browser/Crest/compare/cdf9c4bd4d043295be0e61792f09b287833494a7...8c10bdeedb8ae11a755d87e339bf1a3edb462ead) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/development-0.12.97-2026-12-16-1955-r954.1/Installer-Crest-0.12.97-development-2026-12-16-8c10bde.dmg)
+[Release notes](https://crestbrowser.com/releases/mac/development/0.12.98/) · [View all changes](https://github.com/crest-browser/Crest/compare/8c10bdeedb8ae11a755d87e339bf1a3edb462ead...140cf2786898fc76d7c0e978d5a497c63ed17ec3) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/development-0.12.98-2026-12-16-1957-r956.1/Installer-Crest-0.12.98-development-2026-12-16-140cf27.dmg)
 
 [Browse Development releases](https://github.com/crest-browser/Crest/releases?q=prerelease%3Atrue+%22Development+builds%22)
 ]]></description>
-            <enclosure url="https://github.com/crest-browser/Crest/releases/download/development-0.12.97-2026-12-16-1955-r954.1/Installer-Crest-0.12.97-development-2026-12-16-8c10bde.dmg" length="429623286" type="application/octet-stream" sparkle:edSignature="bUXcbyUJM92fPlD4sRbZzzQBdBYW/yur0xvuVZshNY9sFX9BqpwFkXk6fGuViJNS0DwFDuWLRNNSVbpuHAYFBA=="/>
+            <enclosure url="https://github.com/crest-browser/Crest/releases/download/development-0.12.98-2026-12-16-1957-r956.1/Installer-Crest-0.12.98-development-2026-12-16-140cf27.dmg" length="429613558" type="application/octet-stream" sparkle:edSignature="Yl56OjLlcV+5hDnQ4RSzsZk7s8w3JlGnsWkve/av7WzdE9tHZwf/w4MYqMHq+nhi7+CXCbo3hC2PLAVns/deCw=="/>
         </item>
         <item>
             <title>0.10.138</title>
@@ -108,6 +89,6 @@ Development builds contain the newest changes and may be less reliable than stab
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: 1rs8cJYzASJ9Vw7mucn5e7gIGrdUqnsfEaDUIHM1BaB2/X8+ZCRSmJi1gt1wxFESncPxWo8sy8++BtQMrDXoDg==
-length: 8025
+edSignature: i0kALxfvNf0imauRFBN1MASx1tX8z+13s+6h+dDtdZQmuClXIXpvaqC0HdC788fimAGS0NiSwn7+YL/l/AlSCg==
+length: 6837
 -->
