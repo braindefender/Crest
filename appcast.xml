@@ -6,6 +6,49 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Crest</title>
         <item>
+            <title>0.12.97</title>
+            <pubDate>Wed, 16 Dec 2026 04:06:16 +0000</pubDate>
+            <link>https://crestbrowser.com/</link>
+            <sparkle:channel>nightly</sparkle:channel>
+            <sparkle:version>1956</sparkle:version>
+            <sparkle:shortVersionString>0.12.97</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## Highlights
+
+Showing the 12 most recent highlights from 13 user-facing changes.
+
+### New
+
+- Right-click or press and hold a tab in Archive to restore all the tabs that the same sync closed in that Space.
+
+### Improved
+
+- Typing in the command palette is faster in Spaces with many archived tabs.
+- Crest writes less data to disk when updating recent page titles in a large browsing history.
+
+### Fixed
+
+- With the address bar on Top, Developer Mode uses one editable address field per page.
+- Extensions can once again ask to open app links from the current tab, with separate permissions for each Space.
+- Resizing the sidebar no longer leaves pages and the bar above them blurry. Thanks to Luke Sweigart (@lsweigart12).
+- The sidebar keeps the selected tab in view when you use Next Tab or Previous Tab.
+- Long feeds of short posts with links, formatting or accented text are less likely to freeze as they load.
+- Sign-in links opened in a new tab or Peek keep the original page’s session even when the destination site uses a different engine by default.
+- A slight vertical movement at the start of a trackpad swipe no longer blocks switching Spaces in the sidebar.
+- Tab titles, icons and controls stay in place as the sidebar highlight moves between tabs.
+- The address bar keeps www. in addresses you type or paste.
+
+---
+
+Nightly builds contain the newest changes and may be less reliable than stable releases.
+
+[Release notes](https://crestbrowser.com/releases/mac/nightly/0.12.97/) · [View all changes](https://github.com/crest-browser/Crest/compare/cdf9c4bd4d043295be0e61792f09b287833494a7...8c10bdeedb8ae11a755d87e339bf1a3edb462ead) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/nightly-0.12.97-2026-12-16-1956-r955.1/Installer-Crest-0.12.97-nightly-2026-12-16-8c10bde.dmg)
+
+[Browse Nightly releases](https://github.com/crest-browser/Crest/releases?q=prerelease%3Atrue+%22Nightly+builds%22)
+]]></description>
+            <enclosure url="https://github.com/crest-browser/Crest/releases/download/nightly-0.12.97-2026-12-16-1956-r955.1/Installer-Crest-0.12.97-nightly-2026-12-16-8c10bde.dmg" length="429539310" type="application/octet-stream" sparkle:edSignature="FXLk3QRi+hMWfRL2aG7MKCagQQm2uMRewMSTJz7llHxuaYwGNzhKR03FkM7B30lFjQUJqRV8hbwSUgIZNc11Ag=="/>
+        </item>
+        <item>
             <title>0.12.96</title>
             <pubDate>Tue, 15 Dec 2026 05:34:34 +0000</pubDate>
             <link>https://crestbrowser.com/</link>
@@ -708,6 +751,6 @@ Nightly builds contain the newest changes and may be less reliable than stable r
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: oElVHAyHKIsmYer4RqvcR7zIt0mZwJnS5KL1t6gG/pB8JRPY1OE+XNixMzbGt4ZVpF7C3kvjpogbAP8sREx3Bg==
-length: 66793
+edSignature: g1g2D9VkwHPc5OK/b9vwRQ/7xZN2tcsxkUaWjdpTEbQSqCROrAWLX/qyNoAjAKegh85+rGoDj94djcMY7qJSAA==
+length: 69603
 -->
