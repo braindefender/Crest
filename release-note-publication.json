@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "channels": {
     "stable": "meet-pip-stays-open-after-peek",
-    "development": "space-swipe-slow-start",
+    "development": "peek-size-and-open-in",
     "nightly": "typed-www-address"
   }
 }
