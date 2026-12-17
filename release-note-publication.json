@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channels": {
-    "stable": "meet-pip-stays-open-after-peek",
+    "stable": "sync-save-once",
     "development": "sync-save-once",
     "nightly": "peek-size-and-open-in"
   }
