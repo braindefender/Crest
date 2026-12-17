@@ -3,6 +3,6 @@
   "channels": {
     "stable": "sync-save-once",
     "development": "sync-save-once",
-    "nightly": "peek-size-and-open-in"
+    "nightly": "staging-test-readings"
   }
 }
