@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channels": {
-    "stable": "sync-save-once",
+    "stable": "external-app-links-follow-site-controls",
     "development": "external-app-links-follow-site-controls",
     "nightly": "staging-test-readings"
   }

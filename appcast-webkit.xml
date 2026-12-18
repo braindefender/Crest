@@ -6,6 +6,36 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Crest</title>
         <item>
+            <title>0.13.8</title>
+            <pubDate>Fri, 18 Dec 2026 19:10:21 +0000</pubDate>
+            <link>https://crestbrowser.com/</link>
+            <sparkle:version>1975</sparkle:version>
+            <sparkle:shortVersionString>0.13.8</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## Highlights
+
+Crest 0.13.8 fixes Open in app buttons on Chromium pages, which did nothing in Quick Windows and on some sites, keeps a site set to Block from opening other apps, and brings back sideways swipes over the sidebar's tabs and typing into a Quick Window opened from another app.
+
+### Fixed
+
+- Links on Chromium pages that open another app work in Quick Windows again, asking first unless you allowed the site, instead of doing nothing.
+- Chromium pages can open apps whose links carry a whole web address, as some sites' Open in app buttons do, instead of doing nothing.
+- On Chromium, an Open in app button in a tab that opens its link in a new window asks to open the app, or opens it as you chose for the site, instead of leaving a blank tab.
+- A site set to Block for External Apps in Site Controls stays blocked, even for apps you allowed it to open before, and Site Controls names the apps a site may open without asking or may never open.
+- Swiping sideways with two fingers over the sidebar's tabs switches Spaces again on a Magic Trackpad or Magic Mouse.
+- What you type right after opening a Quick Window with its shortcut from another app goes into its address field again.
+
+---
+
+Stable releases are signed, notarized, and ready for everyday use.
+
+[Release notes](https://crestbrowser.com/releases/mac/stable/0.13.8/) · [View all changes](https://github.com/crest-browser/Crest/compare/f8a9281bdfd885b52b84411248b8fba00136c572...3e910926e3612946bde1beed927da0a6dc9e6d96) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/v0.13.8/Installer-Crest-0.13.8.dmg)
+
+[Browse Stable releases](https://github.com/crest-browser/Crest/releases?q=prerelease%3Afalse)
+]]></description>
+            <enclosure url="https://github.com/crest-browser/Crest/releases/download/v0.13.8/Installer-Crest-0.13.8.dmg" length="430353325" type="application/octet-stream" sparkle:edSignature="oEtsAmlsvcxiPFr9xAe31Jst8HTeKMvXKe27XhgTu4D2MczS7FnyuC9iwn1KxVYqimlVKUmZMC2HWnPDw1c/BQ=="/>
+        </item>
+        <item>
             <title>0.13.5</title>
             <pubDate>Thu, 17 Dec 2026 18:32:28 +0000</pubDate>
             <link>https://crestbrowser.com/</link>
@@ -909,6 +939,6 @@ Nightly builds contain the newest changes and may be less reliable than stable r
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: jstnycMQMGeaRkRbYHcbeiltzJFl+XVHEziy9nNlNpGN7wW6FxxE+rBVLTjI/3DEAxIIsc4lImjepuuwISk7Ag==
-length: 90753
+edSignature: +7N2oX5MNnzs3wbtA9aRPMMDtOocmftd2bLZsXgGhGG/5mOxip/USACqYvMTqJR6uMxuFvmGkSs7R4yPoYrXAQ==
+length: 93212
 -->
