@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "channels": {
     "stable": "sync-save-once",
-    "development": "sync-save-once",
+    "development": "quick-window-shortcut-typing",
     "nightly": "staging-test-readings"
   }
 }
