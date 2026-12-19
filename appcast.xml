@@ -7,6 +7,35 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
         <title>Crest</title>
         <item>
             <title>0.13.8</title>
+            <pubDate>Sat, 19 Dec 2026 14:31:00 +0000</pubDate>
+            <link>https://crestbrowser.com/</link>
+            <sparkle:channel>nightly</sparkle:channel>
+            <sparkle:version>1976</sparkle:version>
+            <sparkle:shortVersionString>0.13.8</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## Highlights
+
+### Fixed
+
+- Swiping sideways with two fingers over the sidebar's tabs switches Spaces again on a Magic Trackpad or Magic Mouse.
+- What you type right after opening a Quick Window with its shortcut from another app goes into its address field again.
+- Links on Chromium pages that open another app work in Quick Windows again, asking first unless you allowed the site, instead of doing nothing.
+- Chromium pages can open apps whose links carry a whole web address, as some sites’ Open in app buttons do, instead of doing nothing.
+- On Chromium, an Open in app button in a tab that opens its link in a new window now asks to open the app, or opens it as you chose for the site, instead of leaving a blank tab.
+- A site set to Block for External Apps in Site Controls now stays blocked, even for apps you allowed it to open before, and Site Controls names the apps a site may open without asking or may never open.
+
+---
+
+Nightly builds contain the newest changes and may be less reliable than stable releases.
+
+[Release notes](https://crestbrowser.com/releases/mac/nightly/0.13.8/) · [View all changes](https://github.com/crest-browser/Crest/compare/808b410b06e39e3f4fbc256e11ffba366ae81f58...3e910926e3612946bde1beed927da0a6dc9e6d96) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/nightly-0.13.8-2026-12-19-1976-r976.1/Installer-Crest-0.13.8-nightly-2026-12-19-3e91092.dmg)
+
+[Browse Nightly releases](https://github.com/crest-browser/Crest/releases?q=prerelease%3Atrue+%22Nightly+builds%22)
+]]></description>
+            <enclosure url="https://github.com/crest-browser/Crest/releases/download/nightly-0.13.8-2026-12-19-1976-r976.1/Installer-Crest-0.13.8-nightly-2026-12-19-3e91092.dmg" length="430306796" type="application/octet-stream" sparkle:edSignature="HDIhcDcOSlCjy9IpkBRn3HcbenXBWVra1BqxUdCns4fvcf/g5I4kPI76pJU7Hj5Qnz1ubkYDGVPpl2A9XLgQAw=="/>
+        </item>
+        <item>
+            <title>0.13.8</title>
             <pubDate>Fri, 18 Dec 2026 19:10:08 +0000</pubDate>
             <link>https://crestbrowser.com/</link>
             <sparkle:version>1975</sparkle:version>
@@ -939,6 +968,6 @@ Nightly builds contain the newest changes and may be less reliable than stable r
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: RrU5ivkdAdMTfgHtnPaT4wgSJV099IDtRlikALcNeIp7lyCUna+hCggLYAH1AFs34SWN+wK8DYvCOSzfg2QrAw==
-length: 93212
+edSignature: mSdleP+rUV0ntepfI+tLHhTfGbrRhSC9dn+ZKR2OIPT3BXXs7Rzqzy10qaG+2Vy6LZm/OHyifP3OEUuno9ziCA==
+length: 95618
 -->

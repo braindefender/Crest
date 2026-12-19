@@ -3,6 +3,6 @@
   "channels": {
     "stable": "external-app-links-follow-site-controls",
     "development": "external-app-links-follow-site-controls",
-    "nightly": "staging-test-readings"
+    "nightly": "external-app-links-follow-site-controls"
   }
 }
