@@ -6,31 +6,28 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Crest</title>
         <item>
-            <title>0.13.7</title>
-            <pubDate>Fri, 18 Dec 2026 18:42:39 +0000</pubDate>
+            <title>0.13.9</title>
+            <pubDate>Mon, 21 Dec 2026 21:39:00 +0000</pubDate>
             <link>https://crestbrowser.com/</link>
             <sparkle:channel>development</sparkle:channel>
-            <sparkle:version>1973</sparkle:version>
-            <sparkle:shortVersionString>0.13.7</sparkle:shortVersionString>
+            <sparkle:version>1979</sparkle:version>
+            <sparkle:shortVersionString>0.13.9</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <description sparkle:format="markdown"><![CDATA[## Highlights
 
 ### Fixed
 
-- Links on Chromium pages that open another app work in Quick Windows again, asking first unless you allowed the site, instead of doing nothing.
-- Chromium pages can open apps whose links carry a whole web address, as some sites’ Open in app buttons do, instead of doing nothing.
-- On Chromium, an Open in app button in a tab that opens its link in a new window now asks to open the app, or opens it as you chose for the site, instead of leaving a blank tab.
-- A site set to Block for External Apps in Site Controls now stays blocked, even for apps you allowed it to open before, and Site Controls names the apps a site may open without asking or may never open.
+- Crest no longer closes shortly after opening while Ad Blocking updates its filter lists or loads its rules. A list that can’t be saved keeps the copy you had and updates later.
 
 ---
 
 Development builds contain the newest changes and may be less reliable than stable releases.
 
-[Release notes](https://crestbrowser.com/releases/mac/development/0.13.7/) · [View all changes](https://github.com/crest-browser/Crest/compare/7f6f0f5439b6c1fea33a0579c7a0615c4a8092b5...fc6549945cac3dfc1ad13949fd340ff32ad8b16f) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/development-0.13.7-2026-12-18-1973-r973.1/Installer-Crest-0.13.7-development-2026-12-18-fc65499.dmg)
+[Release notes](https://crestbrowser.com/releases/mac/development/0.13.9/) · [View all changes](https://github.com/crest-browser/Crest/compare/fc6549945cac3dfc1ad13949fd340ff32ad8b16f...586a47cc054dc4e60fa6921457df13bf9b232432) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/development-0.13.9-2026-12-21-1979-r979.1/Installer-Crest-0.13.9-development-2026-12-21-586a47c.dmg)
 
 [Browse Development releases](https://github.com/crest-browser/Crest/releases?q=prerelease%3Atrue+%22Development+builds%22)
 ]]></description>
-            <enclosure url="https://github.com/crest-browser/Crest/releases/download/development-0.13.7-2026-12-18-1973-r973.1/Installer-Crest-0.13.7-development-2026-12-18-fc65499.dmg" length="430413813" type="application/octet-stream" sparkle:edSignature="Zr8mrHvJHKY37G7Mr7Piz+u4muXbILEsmQtNB//O4uE8z94MvGxzXbe/yY44P/CisFZfkM8l3u4BHoJh6aiLCA=="/>
+            <enclosure url="https://github.com/crest-browser/Crest/releases/download/development-0.13.9-2026-12-21-1979-r979.1/Installer-Crest-0.13.9-development-2026-12-21-586a47c.dmg" length="430389749" type="application/octet-stream" sparkle:edSignature="QwQiDHx9cVAKeO6/yXwfTuBxFeJkrWx3h3ITyhzG0Ezrf1N1pz59IwjxmSEIyXLZiwfRtHIvNd6JZ8xKlLmfDw=="/>
         </item>
         <item>
             <title>0.10.138</title>
@@ -92,6 +89,6 @@ Development builds contain the newest changes and may be less reliable than stab
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: tPhkLz/V4p9oRpTKDlz7kdaKRh349I1ztUdZuUUG1HQbRwN7yl5ukU6Hz0mwCrVOrJWPkZvXmZY9p/NVSaO0AA==
-length: 7382
+edSignature: 86cDxAUG6e7uAvfPzakyxm3oBTmjqzDr+cq6BySzmhdaASR6RBIXj+HtBQpDDLsOxTeDypdS1U2JqqQbHbVpCA==
+length: 6898
 -->

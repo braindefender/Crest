@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "channels": {
     "stable": "external-app-links-follow-site-controls",
-    "development": "external-app-links-follow-site-controls",
+    "development": "filter-list-update-crash",
     "nightly": "external-app-links-follow-site-controls"
   }
 }
