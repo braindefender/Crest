@@ -6,37 +6,28 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Crest</title>
         <item>
-            <title>0.13.12</title>
-            <pubDate>Tue, 22 Dec 2026 19:40:39 +0000</pubDate>
+            <title>0.13.13</title>
+            <pubDate>Tue, 22 Dec 2026 21:49:59 +0000</pubDate>
             <link>https://crestbrowser.com/</link>
             <sparkle:channel>development</sparkle:channel>
-            <sparkle:version>1983</sparkle:version>
-            <sparkle:shortVersionString>0.13.12</sparkle:shortVersionString>
+            <sparkle:version>1984</sparkle:version>
+            <sparkle:shortVersionString>0.13.13</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <description sparkle:format="markdown"><![CDATA[## Highlights
 
-### New
+### Improved
 
-- With a Space Selector in your layout, Open Tabs can hide the Space’s title: pick Open Tabs in Customize Layout and turn on Hide Space Title. Saved tabs stay open while it’s hidden.
-- Right-click an empty part of the sidebar, a bar or the window’s frame to open Customize Layout.
-
-### Fixed
-
-- Folders and tabs look and work the same wherever they stand: a tab strip or an icon rail keeps folder emoji and colors, the names you gave tabs, dimmed tabs and the tab count setting, and its menus rename and restyle folders, tabs and splits.
-- In Customize Layout, a piece narrower than its sidebar keeps the width you gave it and goes where you drop it: left, center, right, or beside another piece, buttons included. Making a piece narrower leaves the freed space empty until you fill it.
-- Hide Until Pointed At works for a top bar that holds the window’s buttons, as the tab strip’s does. A sidebar that slides out keeps the window’s buttons clear of a top bar that is out with it.
-- View › Layout › Customize Layout is available even when another Crest window is in front.
-- Buttons that show on hover at the start of the address field move the address over instead of covering it.
+- Save in Folder › New Folder on a tab in a Split View now saves only that tab and leaves the other tabs in place.
 
 ---
 
 Development builds contain the newest changes and may be less reliable than stable releases.
 
-[Release notes](https://crestbrowser.com/releases/mac/development/0.13.12/) · [View all changes](https://github.com/crest-browser/Crest/compare/eb9ad48787cda9d894714057ddce16c99b419019...f0f317f0e8d246a66aa1281caed655408e69a9b2) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/development-0.13.12-2026-12-22-1983-r983.1/Installer-Crest-0.13.12-development-2026-12-22-f0f317f.dmg)
+[Release notes](https://crestbrowser.com/releases/mac/development/0.13.13/) · [View all changes](https://github.com/crest-browser/Crest/compare/f0f317f0e8d246a66aa1281caed655408e69a9b2...c20ff11ec113d5e8491ab4ce64653c73c830572c) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/development-0.13.13-2026-12-22-1984-r984.1/Installer-Crest-0.13.13-development-2026-12-22-c20ff11.dmg)
 
 [Browse Development releases](https://github.com/crest-browser/Crest/releases?q=prerelease%3Atrue+%22Development+builds%22)
 ]]></description>
-            <enclosure url="https://github.com/crest-browser/Crest/releases/download/development-0.13.12-2026-12-22-1983-r983.1/Installer-Crest-0.13.12-development-2026-12-22-f0f317f.dmg" length="438754294" type="application/octet-stream" sparkle:edSignature="l24LXjLifGdHZ3XqoR8kB/a0Aj8D0V9p74YwA/czZzjJ8l/1WxbUKhJEt6vNlhspeNxiIz/ogtHu9U7rJKjLCg=="/>
+            <enclosure url="https://github.com/crest-browser/Crest/releases/download/development-0.13.13-2026-12-22-1984-r984.1/Installer-Crest-0.13.13-development-2026-12-22-c20ff11.dmg" length="438651893" type="application/octet-stream" sparkle:edSignature="OoIeQv1wmyrB6KFB9ATXR4awg8kmBW+l29mSAEqxZIupYUpU84fCKzKBJgjWSybGkB51K73ddvgaZNCuROoODA=="/>
         </item>
         <item>
             <title>0.10.138</title>
@@ -98,6 +89,6 @@ Development builds contain the newest changes and may be less reliable than stab
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: jCUvSAi3kyNlHo6GH8etieLj8gXVR24b28LXzKn4w0Pn43PLXl5fWO71efkmM8aPtksVwKWqeYYKR65/f0R+Dg==
-length: 7921
+edSignature: NwfG/rVRFLrEdtYr10uUAbNjT2szOUQaOU8qslf0VFlgDgf9JIFtQNni+DeNp7wuKcG1BXwVW4NhaYnAxR91Bg==
+length: 6844
 -->
