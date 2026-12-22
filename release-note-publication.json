@@ -3,6 +3,6 @@
   "channels": {
     "stable": "external-app-links-follow-site-controls",
     "development": "layout-component-pictures",
-    "nightly": "external-app-links-follow-site-controls"
+    "nightly": "layout-component-pictures"
   }
 }

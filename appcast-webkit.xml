@@ -6,6 +6,49 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Crest</title>
         <item>
+            <title>0.13.11</title>
+            <pubDate>Tue, 22 Dec 2026 16:19:40 +0000</pubDate>
+            <link>https://crestbrowser.com/</link>
+            <sparkle:channel>nightly</sparkle:channel>
+            <sparkle:version>1982</sparkle:version>
+            <sparkle:shortVersionString>0.13.11</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## Highlights
+
+Showing the 12 most recent highlights from 14 user-facing changes.
+
+### New
+
+- Sides and bars take the size you drag them to, and each can hide until you point at its edge of the window. View › Page Only hides them all at once.
+- Put your open tabs across the top or bottom as a strip, with folders and splits in it, and drag tabs freely between the strip, the pinned tabs and the sidebar.
+- Add a Space Selector, an Extensions list, Downloads, Archive, History, Share or Copy Link anywhere in the window, or hold buttons inside the address field.
+
+### Improved
+
+- The sidebar's side, the address bar's place, spacing, corners and pins per row are set in Customize Layout now, instead of in Appearance.
+- The sidebar's buttons line up on even columns, a row that runs out of room folds its buttons into a More menu, and what a button opens comes out toward the middle of the window.
+- With the address bar on top, one bar serves the focused card of a split, instead of a bar on every card.
+- Drop a tab on another to make a split on either side of it, or a folder in the middle, with each choice shown on the tab as you hold it there. Saved tabs offer the same.
+- A split shows in one row, its tabs side by side, with a chevron that opens it out. Compact splits, in Appearance, sets which way splits show, and each split's chevron changes that split alone.
+- Customize Layout shows each component once, as it looks in the sidebar, instead of two pictures side by side.
+
+### Fixed
+
+- In a right-to-left language, new downloads pile up on the Library button and list from it, instead of at the other end of the sidebar.
+- The chevron on a sidebar widget points down to collapse it and up to expand it, and the widget's title fades out under the chevron instead of running into it.
+- Now Playing shows the same placeholder for missing artwork in its compact and full sizes.
+
+---
+
+Nightly builds contain the newest changes and may be less reliable than stable releases.
+
+[Release notes](https://crestbrowser.com/releases/mac/nightly/0.13.11/) · [View all changes](https://github.com/crest-browser/Crest/compare/3e910926e3612946bde1beed927da0a6dc9e6d96...eb9ad48787cda9d894714057ddce16c99b419019) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/nightly-0.13.11-2026-12-22-1982-r982.1/Installer-Crest-0.13.11-nightly-2026-12-22-eb9ad48.dmg)
+
+[Browse Nightly releases](https://github.com/crest-browser/Crest/releases?q=prerelease%3Atrue+%22Nightly+builds%22)
+]]></description>
+            <enclosure url="https://github.com/crest-browser/Crest/releases/download/nightly-0.13.11-2026-12-22-1982-r982.1/Installer-Crest-0.13.11-nightly-2026-12-22-eb9ad48.dmg" length="438636525" type="application/octet-stream" sparkle:edSignature="Kbd/Uj8ywXXUTpwDlW5y7dfsfom9W7DWdHFWxv2L7oRMVs3fp1mzBEwDV2sK5BJk61Xrug5gfnuCRT73+nlvBA=="/>
+        </item>
+        <item>
             <title>0.13.8</title>
             <pubDate>Sat, 19 Dec 2026 14:31:09 +0000</pubDate>
             <link>https://crestbrowser.com/</link>
@@ -968,6 +1011,6 @@ Nightly builds contain the newest changes and may be less reliable than stable r
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: 09XjK3PtOeQz243Lcf0r1AgJ8MouUhE69gyATCciWDOgoiIASxaPJuHXsPEpbvoRf98MMkCLc9Wyq+b4o7OACQ==
-length: 95618
+edSignature: jP0mZj6jNrrCQHwdh7ZcF8/9mDDrjzMZ5lcYSIZwceJ/5cXO+rX6BqzkxIA7Xc/pWyT9EoFsmRCsAeRXA9z/CQ==
+length: 98989
 -->
