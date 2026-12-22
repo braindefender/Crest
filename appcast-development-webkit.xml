@@ -6,43 +6,33 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Crest</title>
         <item>
-            <title>0.13.10</title>
-            <pubDate>Tue, 22 Dec 2026 08:41:37 +0000</pubDate>
+            <title>0.13.11</title>
+            <pubDate>Tue, 22 Dec 2026 15:53:22 +0000</pubDate>
             <link>https://crestbrowser.com/</link>
             <sparkle:channel>development</sparkle:channel>
-            <sparkle:version>1980</sparkle:version>
-            <sparkle:shortVersionString>0.13.10</sparkle:shortVersionString>
+            <sparkle:version>1981</sparkle:version>
+            <sparkle:shortVersionString>0.13.11</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <description sparkle:format="markdown"><![CDATA[## Highlights
 
-### New
-
-- Arrange Crest your way. Choose View › Layout › Customize Layout, then drag the address field, tabs, buttons and Spaces to any edge of the window, or start from a preset such as a tab strip or an icon rail.
-- Sides and bars take the size you drag them to, and each can hide until you point at its edge of the window. View › Page Only hides them all at once.
-- Put your open tabs across the top or bottom as a strip, with folders and splits in it, and drag tabs freely between the strip, the pinned tabs and the sidebar.
-- Add a Space Selector, an Extensions list, Downloads, Archive, History, Share or Copy Link anywhere in the window, or hold buttons inside the address field.
-
 ### Improved
 
-- The sidebar's side, the address bar's place, spacing, corners and pins per row are set in Customize Layout now, instead of in Appearance.
-- The sidebar's buttons line up on even columns, a row that runs out of room folds its buttons into a More menu, and what a button opens comes out toward the middle of the window.
-- With the address bar on top, one bar serves the focused card of a split, instead of a bar on every card.
-- Drop a tab on another to make a split on either side of it, or a folder in the middle, with each choice shown on the tab as you hold it there. Saved tabs offer the same.
-- A split shows in one row, its tabs side by side, with a chevron that opens it out. Compact splits, in Appearance, sets which way splits show, and each split's chevron changes that split alone.
+- Customize Layout shows each component once, as it looks in the sidebar, instead of two pictures side by side.
 
 ### Fixed
 
-- In a right-to-left language, new downloads pile up on the Library button and list from it, instead of at the other end of the sidebar.
+- The chevron on a sidebar widget points down to collapse it and up to expand it, and the widget's title fades out under the chevron instead of running into it.
+- Now Playing shows the same placeholder for missing artwork in its compact and full sizes.
 
 ---
 
 Development builds contain the newest changes and may be less reliable than stable releases.
 
-[Release notes](https://crestbrowser.com/releases/mac/development/0.13.10/) · [View all changes](https://github.com/crest-browser/Crest/compare/586a47cc054dc4e60fa6921457df13bf9b232432...29870cf18a2a6e2441fef74727a6001ce314feff) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/development-0.13.10-2026-12-22-1980-r980.1/Installer-Crest-0.13.10-development-2026-12-22-29870cf.dmg)
+[Release notes](https://crestbrowser.com/releases/mac/development/0.13.11/) · [View all changes](https://github.com/crest-browser/Crest/compare/29870cf18a2a6e2441fef74727a6001ce314feff...eb9ad48787cda9d894714057ddce16c99b419019) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/development-0.13.11-2026-12-22-1981-r981.1/Installer-Crest-0.13.11-development-2026-12-22-eb9ad48.dmg)
 
 [Browse Development releases](https://github.com/crest-browser/Crest/releases?q=prerelease%3Atrue+%22Development+builds%22)
 ]]></description>
-            <enclosure url="https://github.com/crest-browser/Crest/releases/download/development-0.13.10-2026-12-22-1980-r980.1/Installer-Crest-0.13.10-development-2026-12-22-29870cf.dmg" length="438532085" type="application/octet-stream" sparkle:edSignature="wYF4qKz2Oqm/htdsZUOcd3ygH3TUJRT79GsMUZ3HhZlRXh6REiemuTn04SS7yCULxNoUAcBxPMYF1VEIeoFtDQ=="/>
+            <enclosure url="https://github.com/crest-browser/Crest/releases/download/development-0.13.11-2026-12-22-1981-r981.1/Installer-Crest-0.13.11-development-2026-12-22-eb9ad48.dmg" length="438496245" type="application/octet-stream" sparkle:edSignature="DNs8+/d1O1mtdISOxvvAkjDVY5PQvbgyGtC76n9swdU9N0aIbMe4Dz0TvHk76FQrMP8b7hVyv30UWCK8M4sOBA=="/>
         </item>
         <item>
             <title>0.10.138</title>
@@ -104,6 +94,6 @@ Development builds contain the newest changes and may be less reliable than stab
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: 47g697yTepLHXKvX+W1vkMKGeNIbugrMArNqSQ0Ibud3ebDKPFrwCmsNbGRSqpzL0zn9XV8CNKKGKn+mLAlgBA==
-length: 8365
+edSignature: vZ9lRqJT/CNikyJxjUIqXmUQdAXqf401X3P754OXY1ZtOQrpE7CoNPbxCDfV91dkdAi99T5cmdUe6nTdqiRcCQ==
+length: 7104
 -->
