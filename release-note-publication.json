@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "channels": {
     "stable": "external-app-links-follow-site-controls",
-    "development": "save-split-tab-in-new-folder",
+    "development": "recent-tabs-include-background-tabs",
     "nightly": "layout-component-pictures"
   }
 }
