@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "channels": {
     "stable": "external-app-links-follow-site-controls",
-    "development": "layout-component-pictures",
+    "development": "customize-layout-from-empty-chrome",
     "nightly": "layout-component-pictures"
   }
 }

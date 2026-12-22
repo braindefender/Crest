@@ -6,33 +6,37 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Crest</title>
         <item>
-            <title>0.13.11</title>
-            <pubDate>Tue, 22 Dec 2026 15:53:22 +0000</pubDate>
+            <title>0.13.12</title>
+            <pubDate>Tue, 22 Dec 2026 19:40:51 +0000</pubDate>
             <link>https://crestbrowser.com/</link>
             <sparkle:channel>development</sparkle:channel>
-            <sparkle:version>1981</sparkle:version>
-            <sparkle:shortVersionString>0.13.11</sparkle:shortVersionString>
+            <sparkle:version>1983</sparkle:version>
+            <sparkle:shortVersionString>0.13.12</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <description sparkle:format="markdown"><![CDATA[## Highlights
 
-### Improved
+### New
 
-- Customize Layout shows each component once, as it looks in the sidebar, instead of two pictures side by side.
+- With a Space Selector in your layout, Open Tabs can hide the Space’s title: pick Open Tabs in Customize Layout and turn on Hide Space Title. Saved tabs stay open while it’s hidden.
+- Right-click an empty part of the sidebar, a bar or the window’s frame to open Customize Layout.
 
 ### Fixed
 
-- The chevron on a sidebar widget points down to collapse it and up to expand it, and the widget's title fades out under the chevron instead of running into it.
-- Now Playing shows the same placeholder for missing artwork in its compact and full sizes.
+- Folders and tabs look and work the same wherever they stand: a tab strip or an icon rail keeps folder emoji and colors, the names you gave tabs, dimmed tabs and the tab count setting, and its menus rename and restyle folders, tabs and splits.
+- In Customize Layout, a piece narrower than its sidebar keeps the width you gave it and goes where you drop it: left, center, right, or beside another piece, buttons included. Making a piece narrower leaves the freed space empty until you fill it.
+- Hide Until Pointed At works for a top bar that holds the window’s buttons, as the tab strip’s does. A sidebar that slides out keeps the window’s buttons clear of a top bar that is out with it.
+- View › Layout › Customize Layout is available even when another Crest window is in front.
+- Buttons that show on hover at the start of the address field move the address over instead of covering it.
 
 ---
 
 Development builds contain the newest changes and may be less reliable than stable releases.
 
-[Release notes](https://crestbrowser.com/releases/mac/development/0.13.11/) · [View all changes](https://github.com/crest-browser/Crest/compare/29870cf18a2a6e2441fef74727a6001ce314feff...eb9ad48787cda9d894714057ddce16c99b419019) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/development-0.13.11-2026-12-22-1981-r981.1/Installer-Crest-0.13.11-development-2026-12-22-eb9ad48.dmg)
+[Release notes](https://crestbrowser.com/releases/mac/development/0.13.12/) · [View all changes](https://github.com/crest-browser/Crest/compare/eb9ad48787cda9d894714057ddce16c99b419019...f0f317f0e8d246a66aa1281caed655408e69a9b2) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/development-0.13.12-2026-12-22-1983-r983.1/Installer-Crest-0.13.12-development-2026-12-22-f0f317f.dmg)
 
 [Browse Development releases](https://github.com/crest-browser/Crest/releases?q=prerelease%3Atrue+%22Development+builds%22)
 ]]></description>
-            <enclosure url="https://github.com/crest-browser/Crest/releases/download/development-0.13.11-2026-12-22-1981-r981.1/Installer-Crest-0.13.11-development-2026-12-22-eb9ad48.dmg" length="438496245" type="application/octet-stream" sparkle:edSignature="DNs8+/d1O1mtdISOxvvAkjDVY5PQvbgyGtC76n9swdU9N0aIbMe4Dz0TvHk76FQrMP8b7hVyv30UWCK8M4sOBA=="/>
+            <enclosure url="https://github.com/crest-browser/Crest/releases/download/development-0.13.12-2026-12-22-1983-r983.1/Installer-Crest-0.13.12-development-2026-12-22-f0f317f.dmg" length="438754294" type="application/octet-stream" sparkle:edSignature="l24LXjLifGdHZ3XqoR8kB/a0Aj8D0V9p74YwA/czZzjJ8l/1WxbUKhJEt6vNlhspeNxiIz/ogtHu9U7rJKjLCg=="/>
         </item>
         <item>
             <title>0.10.138</title>
@@ -94,6 +98,6 @@ Development builds contain the newest changes and may be less reliable than stab
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: vZ9lRqJT/CNikyJxjUIqXmUQdAXqf401X3P754OXY1ZtOQrpE7CoNPbxCDfV91dkdAi99T5cmdUe6nTdqiRcCQ==
-length: 7104
+edSignature: bSDKauxdtO2Wk5nvZn3TVxFJsa6HIq6OW8gFAULUQM7+ui+T7tYPSHCYRrfcKTcUktT3L15YLbRwoxnWetb7AQ==
+length: 7921
 -->
