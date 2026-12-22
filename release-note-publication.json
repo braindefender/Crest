@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "channels": {
     "stable": "external-app-links-follow-site-controls",
-    "development": "filter-list-update-crash",
+    "development": "split-name-gap-on-touch",
     "nightly": "external-app-links-follow-site-controls"
   }
 }
