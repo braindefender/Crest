@@ -6,33 +6,33 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Crest</title>
         <item>
-            <title>0.13.15</title>
-            <pubDate>Tue, 22 Dec 2026 23:44:02 +0000</pubDate>
+            <title>0.13.16</title>
+            <pubDate>Wed, 23 Dec 2026 00:02:09 +0000</pubDate>
             <link>https://crestbrowser.com/</link>
             <sparkle:channel>development</sparkle:channel>
-            <sparkle:version>1986</sparkle:version>
-            <sparkle:shortVersionString>0.13.15</sparkle:shortVersionString>
+            <sparkle:version>1987</sparkle:version>
+            <sparkle:shortVersionString>0.13.16</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <description sparkle:format="markdown"><![CDATA[## Highlights
 
-### Improved
+### New
 
-- A closed folder in the tab strip keeps showing its open tabs beside its name, as it does in the sidebar.
+- New and duplicated tabs can open right after the tab you're on: choose After current tab under Open new tabs at in Settings › Tabs. Thanks to Peppe Bergqvist (@peppelorum).
+- Links can open in a different place from new tabs: set Open links at in Settings › Tabs. After current tab keeps them beside the page they came from, in the order you click them. Thanks to Peppe Bergqvist (@peppelorum).
 
 ### Fixed
 
-- Switching Spaces no longer flashes a widget placeholder or holds the old Space's tabs in place while its colors change. Everything slides together.
-- Middle-clicking a tab in the tab strip closes it, or unloads it when it is saved, as in the sidebar.
+- A folder no longer moves down the sidebar when its first tab closes after opening another tab.
 
 ---
 
 Development builds contain the newest changes and may be less reliable than stable releases.
 
-[Release notes](https://crestbrowser.com/releases/mac/development/0.13.15/) · [View all changes](https://github.com/crest-browser/Crest/compare/3bdafdb954edc2a7d1fdab74fa135c3dfaf2b208...25d2e2c47b7e974e4a32e78e14b60689da710001) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/development-0.13.15-2026-12-22-1986-r986.1/Installer-Crest-0.13.15-development-2026-12-22-25d2e2c.dmg)
+[Release notes](https://crestbrowser.com/releases/mac/development/0.13.16/) · [View all changes](https://github.com/crest-browser/Crest/compare/25d2e2c47b7e974e4a32e78e14b60689da710001...495a6c3523776c911b1f3a98ea817493d1b831d8) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/development-0.13.16-2026-12-22-1987-r987.1/Installer-Crest-0.13.16-development-2026-12-22-495a6c3.dmg)
 
 [Browse Development releases](https://github.com/crest-browser/Crest/releases?q=prerelease%3Atrue+%22Development+builds%22)
 ]]></description>
-            <enclosure url="https://github.com/crest-browser/Crest/releases/download/development-0.13.15-2026-12-22-1986-r986.1/Installer-Crest-0.13.15-development-2026-12-22-25d2e2c.dmg" length="438794741" type="application/octet-stream" sparkle:edSignature="Fp17ZLxCV4cPyIyEnB2g2xd0Wc75oSW1ECQNqhgynDvFuNjjAVD0lilcr/o4u1cdBWrfnZU3/B691qjPtJR+BA=="/>
+            <enclosure url="https://github.com/crest-browser/Crest/releases/download/development-0.13.16-2026-12-22-1987-r987.1/Installer-Crest-0.13.16-development-2026-12-22-495a6c3.dmg" length="438881781" type="application/octet-stream" sparkle:edSignature="4v75bqm6K/tANsNSLWxGafDlPSiMpMz1xvOk5Zq53vxyDHzPL49GbWXSHo6EfQROgOvgHMhuBZyY/sk5kGQGDg=="/>
         </item>
         <item>
             <title>0.10.138</title>
@@ -94,6 +94,6 @@ Development builds contain the newest changes and may be less reliable than stab
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: BDmJVXs2l4KliAQNFrLfLjWkCkiFJ2XJvkXGXP8EF9qbuk2KXm+5CwCsVEVgFWciwVeTLPs55GXtnzmhNIQIAw==
-length: 7099
+edSignature: gJVCrEi7t3c/4Cq5AFQJ7JxFPt1tux0ue9Xr8TU/q9gYBBXWsoebA+u/8O4ungG8B6DFTwkiF3mq/0P8vuRZBA==
+length: 7232
 -->
