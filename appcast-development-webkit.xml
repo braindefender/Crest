@@ -6,34 +6,34 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Crest</title>
         <item>
-            <title>0.13.18</title>
-            <pubDate>Wed, 23 Dec 2026 04:44:47 +0000</pubDate>
+            <title>0.13.19</title>
+            <pubDate>Wed, 23 Dec 2026 18:10:14 +0000</pubDate>
             <link>https://crestbrowser.com/</link>
             <sparkle:channel>development</sparkle:channel>
-            <sparkle:version>1989</sparkle:version>
-            <sparkle:shortVersionString>0.13.18</sparkle:shortVersionString>
+            <sparkle:version>1991</sparkle:version>
+            <sparkle:shortVersionString>0.13.19</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <description sparkle:format="markdown"><![CDATA[## Highlights
 
 ### Improved
 
-- Pinned Extensions in a customized layout take only the room their Space needs. Give them a size in Customize Layout and they stay within it, the rest behind a button. Fixed Size keeps their whole room in every Space.
-- Any customized layout can hide the Space’s title. Its menu moves to the line above the open tabs.
-- Icon Size in Customize Layout draws Space icons smaller, level with the buttons beside them, or larger.
+- With the address field in a bar along the top or bottom of the window, the command palette opens right at the field again. New Tab Palette in Customize Layout makes New Tab open there too.
+- A customized layout can leave out the address field. The command palette then opens in the middle of the window, and a site's permission requests and blocked pop-ups show at the top of its page.
 
 ### Fixed
 
-- The update card’s buttons keep their names on one line in a narrow sidebar.
+- A button in the address field that shows on hover stays while its menu or popover is open.
+- Site Controls set to show on hover come out when a site asks for permission. Before, the request went away after a moment without being seen.
 
 ---
 
 Development builds contain the newest changes and may be less reliable than stable releases.
 
-[Release notes](https://crestbrowser.com/releases/mac/development/0.13.18/) · [View all changes](https://github.com/crest-browser/Crest/compare/d5caf5700dd2eb0cae3ee03d29bffbb9fe0e5435...e85ee6bac64db58e0bf55d08da10f7840509b17c) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/development-0.13.18-2026-12-23-1989-r989.1/Installer-Crest-0.13.18-development-2026-12-23-e85ee6b.dmg)
+[Release notes](https://crestbrowser.com/releases/mac/development/0.13.19/) · [View all changes](https://github.com/crest-browser/Crest/compare/e85ee6bac64db58e0bf55d08da10f7840509b17c...1fcd91f71812ea202e7056c45c1a12eceaeee569) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/development-0.13.19-2026-12-23-1991-r991.1/Installer-Crest-0.13.19-development-2026-12-23-1fcd91f.dmg)
 
 [Browse Development releases](https://github.com/crest-browser/Crest/releases?q=prerelease%3Atrue+%22Development+builds%22)
 ]]></description>
-            <enclosure url="https://github.com/crest-browser/Crest/releases/download/development-0.13.18-2026-12-23-1989-r989.1/Installer-Crest-0.13.18-development-2026-12-23-e85ee6b.dmg" length="439305717" type="application/octet-stream" sparkle:edSignature="xLRLtlyARmrPFUdfCH45ZT8hIwVfRC/VxO0QzGEucSGbOQh0bzMP7uKbLyZuRK6oWuhU0qhRXtcHm/mpAd6GCQ=="/>
+            <enclosure url="https://github.com/crest-browser/Crest/releases/download/development-0.13.19-2026-12-23-1991-r991.1/Installer-Crest-0.13.19-development-2026-12-23-1fcd91f.dmg" length="439421429" type="application/octet-stream" sparkle:edSignature="eGkOdg157axpDLk3XAno/666gF7fiQ/jMasQ66qddb+93jUM7WoOAcrFpGa3a+5zDG++tdqBwlcMPbd9QNP3Aw=="/>
         </item>
         <item>
             <title>0.10.138</title>
@@ -95,6 +95,6 @@ Development builds contain the newest changes and may be less reliable than stab
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: SkchHxSKnVdfzIhjp47SxdmhSCnJcmwEeoT0Z3zfHIGZlG8DRZ8nPykLPWY0dqFNVjGRqzpAQ/V03lyDN3+ECw==
-length: 7246
+edSignature: gqROB6r3f5wJC5nD/yd3N4OfA3E/WXAnyyZWoBYRVfA2iDb93cdkS/CsqbQDjJmeeFgdV2WtfaSmRzbqbrDxDw==
+length: 7364
 -->
