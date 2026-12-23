@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "channels": {
     "stable": "external-app-links-follow-site-controls",
-    "development": "folder-stays-after-its-first-tab-closes",
+    "development": "extension-popups-inside-window",
     "nightly": "layout-component-pictures"
   }
 }
