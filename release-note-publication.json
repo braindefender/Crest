@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "channels": {
     "stable": "external-app-links-follow-site-controls",
-    "development": "mac-hover-site-controls-requests",
+    "development": "full-screen-page-asks",
     "nightly": "mac-update-card-narrow-sidebar"
   }
 }

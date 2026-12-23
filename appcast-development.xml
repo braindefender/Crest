@@ -6,34 +6,28 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Crest</title>
         <item>
-            <title>0.13.19</title>
-            <pubDate>Wed, 23 Dec 2026 18:10:07 +0000</pubDate>
+            <title>0.13.20</title>
+            <pubDate>Wed, 23 Dec 2026 20:41:17 +0000</pubDate>
             <link>https://crestbrowser.com/</link>
             <sparkle:channel>development</sparkle:channel>
-            <sparkle:version>1991</sparkle:version>
-            <sparkle:shortVersionString>0.13.19</sparkle:shortVersionString>
+            <sparkle:version>1992</sparkle:version>
+            <sparkle:shortVersionString>0.13.20</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <description sparkle:format="markdown"><![CDATA[## Highlights
 
-### Improved
-
-- With the address field in a bar along the top or bottom of the window, the command palette opens right at the field again. New Tab Palette in Customize Layout makes New Tab open there too.
-- A customized layout can leave out the address field. The command palette then opens in the middle of the window, and a site's permission requests and blocked pop-ups show at the top of its page.
-
 ### Fixed
 
-- A button in the address field that shows on hover stays while its menu or popover is open.
-- Site Controls set to show on hover come out when a site asks for permission. Before, the request went away after a moment without being seen.
+- When a site in full screen asks for a permission, such as your location, the question now stays up until you answer it.
 
 ---
 
 Development builds contain the newest changes and may be less reliable than stable releases.
 
-[Release notes](https://crestbrowser.com/releases/mac/development/0.13.19/) · [View all changes](https://github.com/crest-browser/Crest/compare/e85ee6bac64db58e0bf55d08da10f7840509b17c...1fcd91f71812ea202e7056c45c1a12eceaeee569) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/development-0.13.19-2026-12-23-1991-r991.1/Installer-Crest-0.13.19-development-2026-12-23-1fcd91f.dmg)
+[Release notes](https://crestbrowser.com/releases/mac/development/0.13.20/) · [View all changes](https://github.com/crest-browser/Crest/compare/1fcd91f71812ea202e7056c45c1a12eceaeee569...c14e93bfb1a18b228300de70a5c3cf619f6f9c30) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/development-0.13.20-2026-12-23-1992-r992.1/Installer-Crest-0.13.20-development-2026-12-23-c14e93b.dmg)
 
 [Browse Development releases](https://github.com/crest-browser/Crest/releases?q=prerelease%3Atrue+%22Development+builds%22)
 ]]></description>
-            <enclosure url="https://github.com/crest-browser/Crest/releases/download/development-0.13.19-2026-12-23-1991-r991.1/Installer-Crest-0.13.19-development-2026-12-23-1fcd91f.dmg" length="439421429" type="application/octet-stream" sparkle:edSignature="eGkOdg157axpDLk3XAno/666gF7fiQ/jMasQ66qddb+93jUM7WoOAcrFpGa3a+5zDG++tdqBwlcMPbd9QNP3Aw=="/>
+            <enclosure url="https://github.com/crest-browser/Crest/releases/download/development-0.13.20-2026-12-23-1992-r992.1/Installer-Crest-0.13.20-development-2026-12-23-c14e93b.dmg" length="439442933" type="application/octet-stream" sparkle:edSignature="p6G8a4+VrwTl3Dr0IaeDCM/4xezb2KF3ZRXhzFQd8vr06eVt5EKY6F42FPyteUaaWQOqblYqd36HBC6J93Q+Ag=="/>
         </item>
         <item>
             <title>0.10.138</title>
@@ -95,6 +89,6 @@ Development builds contain the newest changes and may be less reliable than stab
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: 7qyJIYByuWDRUrGAzhqVt0EvxvaBePWwep0YJgxIqaAEBK3ngTXyl3WHsHdO0l/o7QYjDOROB0c5i1T/+OPJAA==
-length: 7364
+edSignature: ky9zcOzM1twHyLp1K5iCrDLMdILIWDxoAuNQRlja2LjQG6iuhn7Pyxb1A+aOXhoIs1JxxIvOVeYotRDWg1l6DQ==
+length: 6846
 -->
