@@ -3,6 +3,6 @@
   "channels": {
     "stable": "external-app-links-follow-site-controls",
     "development": "mac-update-card-narrow-sidebar",
-    "nightly": "layout-component-pictures"
+    "nightly": "mac-update-card-narrow-sidebar"
   }
 }
