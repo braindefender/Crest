@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "channels": {
     "stable": "external-app-links-follow-site-controls",
-    "development": "full-screen-page-asks",
+    "development": "windows-vault-popup-close",
     "nightly": "mac-update-card-narrow-sidebar"
   }
 }

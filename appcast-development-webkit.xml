@@ -6,28 +6,44 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Crest</title>
         <item>
-            <title>0.13.20</title>
-            <pubDate>Wed, 23 Dec 2026 20:41:29 +0000</pubDate>
+            <title>0.13.21</title>
+            <pubDate>Thu, 24 Dec 2026 06:23:56 +0000</pubDate>
             <link>https://crestbrowser.com/</link>
             <sparkle:channel>development</sparkle:channel>
-            <sparkle:version>1992</sparkle:version>
-            <sparkle:shortVersionString>0.13.20</sparkle:shortVersionString>
+            <sparkle:version>1993</sparkle:version>
+            <sparkle:shortVersionString>0.13.21</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <description sparkle:format="markdown"><![CDATA[## Highlights
 
+Showing the 12 most recent highlights from 113 user-facing changes.
+
+### Improved
+
+- Searching Settings for words like theme, profile or icon also lists Spaces, and a search that finds nothing says so.
+- Notes about installing an extension are easier to read in light and dark.
+
 ### Fixed
 
-- When a site in full screen asks for a permission, such as your location, the question now stays up until you answer it.
+- Settings scrolls sideways in a narrow window instead of being cut off.
+- Settings scrolls its list to the page you're on, so its row is in sight in a short window.
+- In a narrow window, the names of palette sections and the ad blocking levels in Settings are laid out whole.
+- Settings and About show the Chromium version from launch.
+- The Space menu in Settings › Links shows the Space you're in when you haven't chosen one, instead of sometimes naming the one you came from.
+- On macOS 27, every row in Crest's menus shows its icon.
+- Segmented controls in Settings and Crest Studio, and the switches in Customize Layout, use Crest's own blue instead of the system's.
+- Setup's preview of Crest shows the sidebar and its controls.
+- The Getting Started guide says where Focus follows pointer is in Settings, and its trail icon shows in the dark.
+- More of Crest's messages and VoiceOver labels follow your language, and Peek and Quick Window have their Arabic names back.
 
 ---
 
 Development builds contain the newest changes and may be less reliable than stable releases.
 
-[Release notes](https://crestbrowser.com/releases/mac/development/0.13.20/) · [View all changes](https://github.com/crest-browser/Crest/compare/1fcd91f71812ea202e7056c45c1a12eceaeee569...c14e93bfb1a18b228300de70a5c3cf619f6f9c30) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/development-0.13.20-2026-12-23-1992-r992.1/Installer-Crest-0.13.20-development-2026-12-23-c14e93b.dmg)
+[Release notes](https://crestbrowser.com/releases/mac/development/0.13.21/) · [View all changes](https://github.com/crest-browser/Crest/compare/c14e93bfb1a18b228300de70a5c3cf619f6f9c30...025bf702947968fe27d8f8a3fe2329b63ad673e5) · [Download the installer](https://github.com/crest-browser/Crest/releases/download/development-0.13.21-2026-12-24-1993-r993.1/Installer-Crest-0.13.21-development-2026-12-24-025bf70.dmg)
 
 [Browse Development releases](https://github.com/crest-browser/Crest/releases?q=prerelease%3Atrue+%22Development+builds%22)
 ]]></description>
-            <enclosure url="https://github.com/crest-browser/Crest/releases/download/development-0.13.20-2026-12-23-1992-r992.1/Installer-Crest-0.13.20-development-2026-12-23-c14e93b.dmg" length="439442933" type="application/octet-stream" sparkle:edSignature="p6G8a4+VrwTl3Dr0IaeDCM/4xezb2KF3ZRXhzFQd8vr06eVt5EKY6F42FPyteUaaWQOqblYqd36HBC6J93Q+Ag=="/>
+            <enclosure url="https://github.com/crest-browser/Crest/releases/download/development-0.13.21-2026-12-24-1993-r993.1/Installer-Crest-0.13.21-development-2026-12-24-025bf70.dmg" length="441889269" type="application/octet-stream" sparkle:edSignature="y788zLLZHwTZ8xwOihoG3fiSuCH4sA/7pTdB2eHOHjUrwgaK0iVSWnInhjGgeAaUBiVShROw4Qsq8aHPir8fCQ=="/>
         </item>
         <item>
             <title>0.10.138</title>
@@ -89,6 +105,6 @@ Development builds contain the newest changes and may be less reliable than stab
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: 07SATTCSGyNvc7U3qSWuYg5AzrQImXHQNAjNsEkhITt1MhK7VakPsZfvPTpn64PpKlUt3DlRDw399eF3rLuJDA==
-length: 6846
+edSignature: zbFRltwrPbLCCBLjlylZFm3nhJbb2sOfO2yHVpCJF5T0CqFLVwMwuP6I1XcbnAugE8cCsCzef9hf/9zLAENxDA==
+length: 7982
 -->
